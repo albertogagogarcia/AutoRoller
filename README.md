@@ -1,5 +1,7 @@
 # AutoRoller
 
+**Español** · [English](README.en.md)
+
 Blueprint de Home Assistant para abrir y cerrar las persianas de casa eligiendo, **para cada mes del año**, si se usa un horario fijo o la altura solar.
 
 [![Importar el blueprint en tu Home Assistant](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2Falbertogagogarcia%2FAutoRoller%2Fmain%2Fblueprints%2Fautomation%2Fautoroller.yaml)
@@ -13,6 +15,7 @@ Blueprint de Home Assistant para abrir y cerrar las persianas de casa eligiendo,
 - **Límite por temperatura exterior** (opcional): solo cierra si la temperatura exterior es inferior a un umbral. Admite un sensor o una entidad `weather.*`.
 - **Cierre aplazado a las 00:00** (opcional): si el cierre se bloquea por temperatura, la persiana se cierra a medianoche.
 - **Interruptor global** (opcional): un ayudante `input_boolean` o `switch` que activa o desactiva la automatización para todas las persianas.
+- **Bilingüe**: todos los textos del plano aparecen en español y en inglés.
 
 ## Requisitos
 
