@@ -1,23 +1,6 @@
 blueprint:
   name: AutoRoller
   description: |
-    **🇪🇸 Español**
-
-    Abre y cierra las persianas eligiendo, para cada mes del año, si se usa un horario fijo o la altura solar (elevación del sol). Cada mes puede desactivarse por separado.
-
-    **Modos por mes**
-
-    - **Horario fijo**: abre y cierra a las horas indicadas.
-    - **Altura solar**: abre cuando el sol, subiendo, supera la elevación de apertura y cierra cuando, bajando, cae por debajo de la elevación de cierre (en grados; 0° = horizonte, valores negativos = sol bajo el horizonte).
-    - **Desactivado**: la automatización no hace nada ese mes.
-    - **Igual que otro mes**: usa el modo, las horas y las elevaciones de ese mes. Así puedes configurar un mes y copiar su programación al resto.
-
-    Requiere la entidad `sun.sun` (integración Sol, activa por defecto).
-
-    ---
-
-    **🇬🇧 English**
-
     Opens and closes your covers choosing, for each month of the year, whether to use a fixed schedule or the sun elevation. Each month can be disabled separately.
 
     **Modes per month**
@@ -39,36 +22,26 @@ blueprint:
       icon: mdi:window-shutter
       input:
         covers:
-          name: Persianas / Covers
-          description: |
-            Persianas (entidades, dispositivos o áreas) a controlar.
-
-            Covers (entities, devices or areas) to control.
+          name: Covers
+          description: Covers (entities, devices or areas) to control.
           selector:
             target:
               entity:
                 - domain: cover
         enable_entity:
-          name: Interruptor global (opcional) / Global switch (optional)
+          name: Global switch (optional)
           description: |
-            **ES:** Ayudante `input_boolean` (o `switch`) que activa o desactiva toda la automatización. Con él apagado no se abre ni se cierra ninguna persiana, ni siquiera un cierre aplazado a las 00:00. Déjalo vacío para que la automatización esté siempre activa (puedes apagarla igualmente desde su propia entidad `automation.*`).
-
-            El plano no puede crear el ayudante; créalo antes de una de estas formas:
-
-            - **Interfaz:** Ajustes → Dispositivos y servicios → Ayudantes → Crear ayudante → Interruptor.
-            - **YAML** (en `configuration.yaml` o en un paquete; después recarga los ayudantes o reinicia), con el bloque de abajo.
-
-            **EN:** An `input_boolean` (or `switch`) helper that turns the whole automation on or off. While it is off no cover opens or closes, not even a close postponed to 00:00. Leave it empty to keep the automation always active (you can still turn it off from its own `automation.*` entity).
+            An `input_boolean` (or `switch`) helper that turns the whole automation on or off. While it is off no cover opens or closes, not even a close postponed to 00:00. Leave it empty to keep the automation always active (you can still turn it off from its own `automation.*` entity).
 
             The blueprint cannot create the helper; create it first in one of these ways:
 
             - **UI:** Settings → Devices & services → Helpers → Create helper → Toggle.
-            - **YAML** (in `configuration.yaml` or a package; then reload helpers or restart), with the block below.
+            - **YAML** (in `configuration.yaml` or a package; then reload helpers or restart):
 
             ```yaml
             input_boolean:
-              automatizacion_persianas:
-                name: Automatización persianas
+              roller_automation:
+                name: Roller automation
                 icon: mdi:window-shutter-auto
             ```
           default: ""
@@ -79,11 +52,8 @@ blueprint:
                     - input_boolean
                     - switch
         temp_sensor:
-          name: Sensor de temperatura exterior (opcional) / Outdoor temperature sensor (optional)
-          description: |
-            Si lo indicas, las persianas solo se cierran cuando la temperatura exterior es inferior al umbral. Déjalo vacío para cerrar siempre.
-
-            If set, covers only close when the outdoor temperature is below the threshold. Leave it empty to always close.
+          name: Outdoor temperature sensor (optional)
+          description: If set, covers only close when the outdoor temperature is below the threshold. Leave it empty to always close.
           default: ""
           selector:
             entity:
@@ -92,11 +62,8 @@ blueprint:
                     - sensor
                     - weather
         temp_threshold:
-          name: Umbral de temperatura para cerrar / Closing temperature threshold
-          description: |
-            Solo se cierra si la temperatura exterior es inferior a este valor.
-
-            Covers only close if the outdoor temperature is below this value.
+          name: Closing temperature threshold
+          description: Covers only close if the outdoor temperature is below this value.
           default: 20
           selector:
             number:
@@ -106,87 +73,72 @@ blueprint:
               unit_of_measurement: "°C"
               mode: box
         temp_unavailable_close:
-          name: Cerrar si la temperatura no está disponible / Close if temperature is unavailable
-          description: |
-            Qué hacer si el sensor está indisponible o sin valor numérico.
-
-            What to do if the sensor is unavailable or has no numeric value.
+          name: Close if temperature is unavailable
+          description: What to do if the sensor is unavailable or has no numeric value.
           default: true
           selector:
             boolean: {}
         midnight_close:
-          name: Cerrar a las 00:00 si el cierre se bloqueó por temperatura / Close at 00:00 if closing was blocked by temperature
-          description: |
-            Si el cierre no se hace porque la temperatura exterior supera el umbral, la persiana se cierra a medianoche sin volver a comprobar la temperatura.
-
-            If closing is skipped because the outdoor temperature is above the threshold, the cover closes at midnight without checking the temperature again.
+          name: Close at 00:00 if closing was blocked by temperature
+          description: If closing is skipped because the outdoor temperature is above the threshold, the cover closes at midnight without checking the temperature again.
           default: true
           selector:
             boolean: {}
     jan_section:
-      name: Enero / January
+      name: January
       icon: mdi:calendar-month
       collapsed: true
       input:
         jan_mode:
-          name: Modo en enero / Mode in January
+          name: Mode in January
           default: sun
           selector:
             select:
               mode: dropdown
               options:
-                - label: Horario fijo / Fixed schedule
+                - label: Fixed schedule
                   value: time
-                - label: Altura solar / Sun elevation
+                - label: Sun elevation
                   value: sun
-                - label: Desactivado / Disabled
+                - label: Disabled
                   value: "off"
-                - label: Igual que febrero / Same as February
+                - label: Same as February
                   value: "m2"
-                - label: Igual que marzo / Same as March
+                - label: Same as March
                   value: "m3"
-                - label: Igual que abril / Same as April
+                - label: Same as April
                   value: "m4"
-                - label: Igual que mayo / Same as May
+                - label: Same as May
                   value: "m5"
-                - label: Igual que junio / Same as June
+                - label: Same as June
                   value: "m6"
-                - label: Igual que julio / Same as July
+                - label: Same as July
                   value: "m7"
-                - label: Igual que agosto / Same as August
+                - label: Same as August
                   value: "m8"
-                - label: Igual que septiembre / Same as September
+                - label: Same as September
                   value: "m9"
-                - label: Igual que octubre / Same as October
+                - label: Same as October
                   value: "m10"
-                - label: Igual que noviembre / Same as November
+                - label: Same as November
                   value: "m11"
-                - label: Igual que diciembre / Same as December
+                - label: Same as December
                   value: "m12"
         jan_open_time:
-          name: Hora de apertura / Opening time
-          description: |
-            Solo se usa en modo «Horario fijo». Se ignora si el modo es «Igual que…»; entonces se usa la del mes copiado.
-
-            Only used in “Fixed schedule” mode. Ignored if the mode is “Same as…”; the copied month's value is used instead.
+          name: Opening time
+          description: Only used in “Fixed schedule” mode. Ignored if the mode is “Same as…”; the copied month's value is used instead.
           default: "08:15:00"
           selector:
             time: {}
         jan_close_time:
-          name: Hora de cierre / Closing time
-          description: |
-            Solo se usa en modo «Horario fijo». Se ignora si el modo es «Igual que…»; entonces se usa la del mes copiado.
-
-            Only used in “Fixed schedule” mode. Ignored if the mode is “Same as…”; the copied month's value is used instead.
+          name: Closing time
+          description: Only used in “Fixed schedule” mode. Ignored if the mode is “Same as…”; the copied month's value is used instead.
           default: "18:30:00"
           selector:
             time: {}
         jan_open_elevation:
-          name: Elevación solar de apertura / Opening sun elevation
-          description: |
-            Solo se usa en modo «Altura solar». Abre cuando el sol sube por encima de este valor. Se ignora si el modo es «Igual que…»; entonces se usa la del mes copiado.
-
-            Only used in “Sun elevation” mode. Opens when the sun rises above this value. Ignored if the mode is “Same as…”; the copied month's value is used instead.
+          name: Opening sun elevation
+          description: Only used in “Sun elevation” mode. Opens when the sun rises above this value. Ignored if the mode is “Same as…”; the copied month's value is used instead.
           default: 3
           selector:
             number:
@@ -196,11 +148,8 @@ blueprint:
               unit_of_measurement: "°"
               mode: slider
         jan_close_elevation:
-          name: Elevación solar de cierre / Closing sun elevation
-          description: |
-            Solo se usa en modo «Altura solar». Cierra cuando el sol baja por debajo de este valor. Se ignora si el modo es «Igual que…»; entonces se usa la del mes copiado.
-
-            Only used in “Sun elevation” mode. Closes when the sun sets below this value. Ignored if the mode is “Same as…”; the copied month's value is used instead.
+          name: Closing sun elevation
+          description: Only used in “Sun elevation” mode. Closes when the sun sets below this value. Ignored if the mode is “Same as…”; the copied month's value is used instead.
           default: -2
           selector:
             number:
@@ -210,69 +159,60 @@ blueprint:
               unit_of_measurement: "°"
               mode: slider
     feb_section:
-      name: Febrero / February
+      name: February
       icon: mdi:calendar-month
       collapsed: true
       input:
         feb_mode:
-          name: Modo en febrero / Mode in February
+          name: Mode in February
           default: sun
           selector:
             select:
               mode: dropdown
               options:
-                - label: Horario fijo / Fixed schedule
+                - label: Fixed schedule
                   value: time
-                - label: Altura solar / Sun elevation
+                - label: Sun elevation
                   value: sun
-                - label: Desactivado / Disabled
+                - label: Disabled
                   value: "off"
-                - label: Igual que enero / Same as January
+                - label: Same as January
                   value: "m1"
-                - label: Igual que marzo / Same as March
+                - label: Same as March
                   value: "m3"
-                - label: Igual que abril / Same as April
+                - label: Same as April
                   value: "m4"
-                - label: Igual que mayo / Same as May
+                - label: Same as May
                   value: "m5"
-                - label: Igual que junio / Same as June
+                - label: Same as June
                   value: "m6"
-                - label: Igual que julio / Same as July
+                - label: Same as July
                   value: "m7"
-                - label: Igual que agosto / Same as August
+                - label: Same as August
                   value: "m8"
-                - label: Igual que septiembre / Same as September
+                - label: Same as September
                   value: "m9"
-                - label: Igual que octubre / Same as October
+                - label: Same as October
                   value: "m10"
-                - label: Igual que noviembre / Same as November
+                - label: Same as November
                   value: "m11"
-                - label: Igual que diciembre / Same as December
+                - label: Same as December
                   value: "m12"
         feb_open_time:
-          name: Hora de apertura / Opening time
-          description: |
-            Solo se usa en modo «Horario fijo». Se ignora si el modo es «Igual que…»; entonces se usa la del mes copiado.
-
-            Only used in “Fixed schedule” mode. Ignored if the mode is “Same as…”; the copied month's value is used instead.
+          name: Opening time
+          description: Only used in “Fixed schedule” mode. Ignored if the mode is “Same as…”; the copied month's value is used instead.
           default: "08:00:00"
           selector:
             time: {}
         feb_close_time:
-          name: Hora de cierre / Closing time
-          description: |
-            Solo se usa en modo «Horario fijo». Se ignora si el modo es «Igual que…»; entonces se usa la del mes copiado.
-
-            Only used in “Fixed schedule” mode. Ignored if the mode is “Same as…”; the copied month's value is used instead.
+          name: Closing time
+          description: Only used in “Fixed schedule” mode. Ignored if the mode is “Same as…”; the copied month's value is used instead.
           default: "19:00:00"
           selector:
             time: {}
         feb_open_elevation:
-          name: Elevación solar de apertura / Opening sun elevation
-          description: |
-            Solo se usa en modo «Altura solar». Abre cuando el sol sube por encima de este valor. Se ignora si el modo es «Igual que…»; entonces se usa la del mes copiado.
-
-            Only used in “Sun elevation” mode. Opens when the sun rises above this value. Ignored if the mode is “Same as…”; the copied month's value is used instead.
+          name: Opening sun elevation
+          description: Only used in “Sun elevation” mode. Opens when the sun rises above this value. Ignored if the mode is “Same as…”; the copied month's value is used instead.
           default: 3
           selector:
             number:
@@ -282,11 +222,8 @@ blueprint:
               unit_of_measurement: "°"
               mode: slider
         feb_close_elevation:
-          name: Elevación solar de cierre / Closing sun elevation
-          description: |
-            Solo se usa en modo «Altura solar». Cierra cuando el sol baja por debajo de este valor. Se ignora si el modo es «Igual que…»; entonces se usa la del mes copiado.
-
-            Only used in “Sun elevation” mode. Closes when the sun sets below this value. Ignored if the mode is “Same as…”; the copied month's value is used instead.
+          name: Closing sun elevation
+          description: Only used in “Sun elevation” mode. Closes when the sun sets below this value. Ignored if the mode is “Same as…”; the copied month's value is used instead.
           default: -2
           selector:
             number:
@@ -296,69 +233,60 @@ blueprint:
               unit_of_measurement: "°"
               mode: slider
     mar_section:
-      name: Marzo / March
+      name: March
       icon: mdi:calendar-month
       collapsed: true
       input:
         mar_mode:
-          name: Modo en marzo / Mode in March
+          name: Mode in March
           default: sun
           selector:
             select:
               mode: dropdown
               options:
-                - label: Horario fijo / Fixed schedule
+                - label: Fixed schedule
                   value: time
-                - label: Altura solar / Sun elevation
+                - label: Sun elevation
                   value: sun
-                - label: Desactivado / Disabled
+                - label: Disabled
                   value: "off"
-                - label: Igual que enero / Same as January
+                - label: Same as January
                   value: "m1"
-                - label: Igual que febrero / Same as February
+                - label: Same as February
                   value: "m2"
-                - label: Igual que abril / Same as April
+                - label: Same as April
                   value: "m4"
-                - label: Igual que mayo / Same as May
+                - label: Same as May
                   value: "m5"
-                - label: Igual que junio / Same as June
+                - label: Same as June
                   value: "m6"
-                - label: Igual que julio / Same as July
+                - label: Same as July
                   value: "m7"
-                - label: Igual que agosto / Same as August
+                - label: Same as August
                   value: "m8"
-                - label: Igual que septiembre / Same as September
+                - label: Same as September
                   value: "m9"
-                - label: Igual que octubre / Same as October
+                - label: Same as October
                   value: "m10"
-                - label: Igual que noviembre / Same as November
+                - label: Same as November
                   value: "m11"
-                - label: Igual que diciembre / Same as December
+                - label: Same as December
                   value: "m12"
         mar_open_time:
-          name: Hora de apertura / Opening time
-          description: |
-            Solo se usa en modo «Horario fijo». Se ignora si el modo es «Igual que…»; entonces se usa la del mes copiado.
-
-            Only used in “Fixed schedule” mode. Ignored if the mode is “Same as…”; the copied month's value is used instead.
+          name: Opening time
+          description: Only used in “Fixed schedule” mode. Ignored if the mode is “Same as…”; the copied month's value is used instead.
           default: "07:45:00"
           selector:
             time: {}
         mar_close_time:
-          name: Hora de cierre / Closing time
-          description: |
-            Solo se usa en modo «Horario fijo». Se ignora si el modo es «Igual que…»; entonces se usa la del mes copiado.
-
-            Only used in “Fixed schedule” mode. Ignored if the mode is “Same as…”; the copied month's value is used instead.
+          name: Closing time
+          description: Only used in “Fixed schedule” mode. Ignored if the mode is “Same as…”; the copied month's value is used instead.
           default: "19:30:00"
           selector:
             time: {}
         mar_open_elevation:
-          name: Elevación solar de apertura / Opening sun elevation
-          description: |
-            Solo se usa en modo «Altura solar». Abre cuando el sol sube por encima de este valor. Se ignora si el modo es «Igual que…»; entonces se usa la del mes copiado.
-
-            Only used in “Sun elevation” mode. Opens when the sun rises above this value. Ignored if the mode is “Same as…”; the copied month's value is used instead.
+          name: Opening sun elevation
+          description: Only used in “Sun elevation” mode. Opens when the sun rises above this value. Ignored if the mode is “Same as…”; the copied month's value is used instead.
           default: 3
           selector:
             number:
@@ -368,11 +296,8 @@ blueprint:
               unit_of_measurement: "°"
               mode: slider
         mar_close_elevation:
-          name: Elevación solar de cierre / Closing sun elevation
-          description: |
-            Solo se usa en modo «Altura solar». Cierra cuando el sol baja por debajo de este valor. Se ignora si el modo es «Igual que…»; entonces se usa la del mes copiado.
-
-            Only used in “Sun elevation” mode. Closes when the sun sets below this value. Ignored if the mode is “Same as…”; the copied month's value is used instead.
+          name: Closing sun elevation
+          description: Only used in “Sun elevation” mode. Closes when the sun sets below this value. Ignored if the mode is “Same as…”; the copied month's value is used instead.
           default: -2
           selector:
             number:
@@ -382,69 +307,60 @@ blueprint:
               unit_of_measurement: "°"
               mode: slider
     apr_section:
-      name: Abril / April
+      name: April
       icon: mdi:calendar-month
       collapsed: true
       input:
         apr_mode:
-          name: Modo en abril / Mode in April
+          name: Mode in April
           default: sun
           selector:
             select:
               mode: dropdown
               options:
-                - label: Horario fijo / Fixed schedule
+                - label: Fixed schedule
                   value: time
-                - label: Altura solar / Sun elevation
+                - label: Sun elevation
                   value: sun
-                - label: Desactivado / Disabled
+                - label: Disabled
                   value: "off"
-                - label: Igual que enero / Same as January
+                - label: Same as January
                   value: "m1"
-                - label: Igual que febrero / Same as February
+                - label: Same as February
                   value: "m2"
-                - label: Igual que marzo / Same as March
+                - label: Same as March
                   value: "m3"
-                - label: Igual que mayo / Same as May
+                - label: Same as May
                   value: "m5"
-                - label: Igual que junio / Same as June
+                - label: Same as June
                   value: "m6"
-                - label: Igual que julio / Same as July
+                - label: Same as July
                   value: "m7"
-                - label: Igual que agosto / Same as August
+                - label: Same as August
                   value: "m8"
-                - label: Igual que septiembre / Same as September
+                - label: Same as September
                   value: "m9"
-                - label: Igual que octubre / Same as October
+                - label: Same as October
                   value: "m10"
-                - label: Igual que noviembre / Same as November
+                - label: Same as November
                   value: "m11"
-                - label: Igual que diciembre / Same as December
+                - label: Same as December
                   value: "m12"
         apr_open_time:
-          name: Hora de apertura / Opening time
-          description: |
-            Solo se usa en modo «Horario fijo». Se ignora si el modo es «Igual que…»; entonces se usa la del mes copiado.
-
-            Only used in “Fixed schedule” mode. Ignored if the mode is “Same as…”; the copied month's value is used instead.
+          name: Opening time
+          description: Only used in “Fixed schedule” mode. Ignored if the mode is “Same as…”; the copied month's value is used instead.
           default: "07:30:00"
           selector:
             time: {}
         apr_close_time:
-          name: Hora de cierre / Closing time
-          description: |
-            Solo se usa en modo «Horario fijo». Se ignora si el modo es «Igual que…»; entonces se usa la del mes copiado.
-
-            Only used in “Fixed schedule” mode. Ignored if the mode is “Same as…”; the copied month's value is used instead.
+          name: Closing time
+          description: Only used in “Fixed schedule” mode. Ignored if the mode is “Same as…”; the copied month's value is used instead.
           default: "20:30:00"
           selector:
             time: {}
         apr_open_elevation:
-          name: Elevación solar de apertura / Opening sun elevation
-          description: |
-            Solo se usa en modo «Altura solar». Abre cuando el sol sube por encima de este valor. Se ignora si el modo es «Igual que…»; entonces se usa la del mes copiado.
-
-            Only used in “Sun elevation” mode. Opens when the sun rises above this value. Ignored if the mode is “Same as…”; the copied month's value is used instead.
+          name: Opening sun elevation
+          description: Only used in “Sun elevation” mode. Opens when the sun rises above this value. Ignored if the mode is “Same as…”; the copied month's value is used instead.
           default: 3
           selector:
             number:
@@ -454,11 +370,8 @@ blueprint:
               unit_of_measurement: "°"
               mode: slider
         apr_close_elevation:
-          name: Elevación solar de cierre / Closing sun elevation
-          description: |
-            Solo se usa en modo «Altura solar». Cierra cuando el sol baja por debajo de este valor. Se ignora si el modo es «Igual que…»; entonces se usa la del mes copiado.
-
-            Only used in “Sun elevation” mode. Closes when the sun sets below this value. Ignored if the mode is “Same as…”; the copied month's value is used instead.
+          name: Closing sun elevation
+          description: Only used in “Sun elevation” mode. Closes when the sun sets below this value. Ignored if the mode is “Same as…”; the copied month's value is used instead.
           default: -2
           selector:
             number:
@@ -468,69 +381,60 @@ blueprint:
               unit_of_measurement: "°"
               mode: slider
     may_section:
-      name: Mayo / May
+      name: May
       icon: mdi:calendar-month
       collapsed: true
       input:
         may_mode:
-          name: Modo en mayo / Mode in May
+          name: Mode in May
           default: sun
           selector:
             select:
               mode: dropdown
               options:
-                - label: Horario fijo / Fixed schedule
+                - label: Fixed schedule
                   value: time
-                - label: Altura solar / Sun elevation
+                - label: Sun elevation
                   value: sun
-                - label: Desactivado / Disabled
+                - label: Disabled
                   value: "off"
-                - label: Igual que enero / Same as January
+                - label: Same as January
                   value: "m1"
-                - label: Igual que febrero / Same as February
+                - label: Same as February
                   value: "m2"
-                - label: Igual que marzo / Same as March
+                - label: Same as March
                   value: "m3"
-                - label: Igual que abril / Same as April
+                - label: Same as April
                   value: "m4"
-                - label: Igual que junio / Same as June
+                - label: Same as June
                   value: "m6"
-                - label: Igual que julio / Same as July
+                - label: Same as July
                   value: "m7"
-                - label: Igual que agosto / Same as August
+                - label: Same as August
                   value: "m8"
-                - label: Igual que septiembre / Same as September
+                - label: Same as September
                   value: "m9"
-                - label: Igual que octubre / Same as October
+                - label: Same as October
                   value: "m10"
-                - label: Igual que noviembre / Same as November
+                - label: Same as November
                   value: "m11"
-                - label: Igual que diciembre / Same as December
+                - label: Same as December
                   value: "m12"
         may_open_time:
-          name: Hora de apertura / Opening time
-          description: |
-            Solo se usa en modo «Horario fijo». Se ignora si el modo es «Igual que…»; entonces se usa la del mes copiado.
-
-            Only used in “Fixed schedule” mode. Ignored if the mode is “Same as…”; the copied month's value is used instead.
+          name: Opening time
+          description: Only used in “Fixed schedule” mode. Ignored if the mode is “Same as…”; the copied month's value is used instead.
           default: "07:30:00"
           selector:
             time: {}
         may_close_time:
-          name: Hora de cierre / Closing time
-          description: |
-            Solo se usa en modo «Horario fijo». Se ignora si el modo es «Igual que…»; entonces se usa la del mes copiado.
-
-            Only used in “Fixed schedule” mode. Ignored if the mode is “Same as…”; the copied month's value is used instead.
+          name: Closing time
+          description: Only used in “Fixed schedule” mode. Ignored if the mode is “Same as…”; the copied month's value is used instead.
           default: "21:00:00"
           selector:
             time: {}
         may_open_elevation:
-          name: Elevación solar de apertura / Opening sun elevation
-          description: |
-            Solo se usa en modo «Altura solar». Abre cuando el sol sube por encima de este valor. Se ignora si el modo es «Igual que…»; entonces se usa la del mes copiado.
-
-            Only used in “Sun elevation” mode. Opens when the sun rises above this value. Ignored if the mode is “Same as…”; the copied month's value is used instead.
+          name: Opening sun elevation
+          description: Only used in “Sun elevation” mode. Opens when the sun rises above this value. Ignored if the mode is “Same as…”; the copied month's value is used instead.
           default: 3
           selector:
             number:
@@ -540,11 +444,8 @@ blueprint:
               unit_of_measurement: "°"
               mode: slider
         may_close_elevation:
-          name: Elevación solar de cierre / Closing sun elevation
-          description: |
-            Solo se usa en modo «Altura solar». Cierra cuando el sol baja por debajo de este valor. Se ignora si el modo es «Igual que…»; entonces se usa la del mes copiado.
-
-            Only used in “Sun elevation” mode. Closes when the sun sets below this value. Ignored if the mode is “Same as…”; the copied month's value is used instead.
+          name: Closing sun elevation
+          description: Only used in “Sun elevation” mode. Closes when the sun sets below this value. Ignored if the mode is “Same as…”; the copied month's value is used instead.
           default: -2
           selector:
             number:
@@ -554,69 +455,60 @@ blueprint:
               unit_of_measurement: "°"
               mode: slider
     jun_section:
-      name: Junio / June
+      name: June
       icon: mdi:calendar-month
       collapsed: true
       input:
         jun_mode:
-          name: Modo en junio / Mode in June
+          name: Mode in June
           default: sun
           selector:
             select:
               mode: dropdown
               options:
-                - label: Horario fijo / Fixed schedule
+                - label: Fixed schedule
                   value: time
-                - label: Altura solar / Sun elevation
+                - label: Sun elevation
                   value: sun
-                - label: Desactivado / Disabled
+                - label: Disabled
                   value: "off"
-                - label: Igual que enero / Same as January
+                - label: Same as January
                   value: "m1"
-                - label: Igual que febrero / Same as February
+                - label: Same as February
                   value: "m2"
-                - label: Igual que marzo / Same as March
+                - label: Same as March
                   value: "m3"
-                - label: Igual que abril / Same as April
+                - label: Same as April
                   value: "m4"
-                - label: Igual que mayo / Same as May
+                - label: Same as May
                   value: "m5"
-                - label: Igual que julio / Same as July
+                - label: Same as July
                   value: "m7"
-                - label: Igual que agosto / Same as August
+                - label: Same as August
                   value: "m8"
-                - label: Igual que septiembre / Same as September
+                - label: Same as September
                   value: "m9"
-                - label: Igual que octubre / Same as October
+                - label: Same as October
                   value: "m10"
-                - label: Igual que noviembre / Same as November
+                - label: Same as November
                   value: "m11"
-                - label: Igual que diciembre / Same as December
+                - label: Same as December
                   value: "m12"
         jun_open_time:
-          name: Hora de apertura / Opening time
-          description: |
-            Solo se usa en modo «Horario fijo». Se ignora si el modo es «Igual que…»; entonces se usa la del mes copiado.
-
-            Only used in “Fixed schedule” mode. Ignored if the mode is “Same as…”; the copied month's value is used instead.
+          name: Opening time
+          description: Only used in “Fixed schedule” mode. Ignored if the mode is “Same as…”; the copied month's value is used instead.
           default: "07:30:00"
           selector:
             time: {}
         jun_close_time:
-          name: Hora de cierre / Closing time
-          description: |
-            Solo se usa en modo «Horario fijo». Se ignora si el modo es «Igual que…»; entonces se usa la del mes copiado.
-
-            Only used in “Fixed schedule” mode. Ignored if the mode is “Same as…”; the copied month's value is used instead.
+          name: Closing time
+          description: Only used in “Fixed schedule” mode. Ignored if the mode is “Same as…”; the copied month's value is used instead.
           default: "21:30:00"
           selector:
             time: {}
         jun_open_elevation:
-          name: Elevación solar de apertura / Opening sun elevation
-          description: |
-            Solo se usa en modo «Altura solar». Abre cuando el sol sube por encima de este valor. Se ignora si el modo es «Igual que…»; entonces se usa la del mes copiado.
-
-            Only used in “Sun elevation” mode. Opens when the sun rises above this value. Ignored if the mode is “Same as…”; the copied month's value is used instead.
+          name: Opening sun elevation
+          description: Only used in “Sun elevation” mode. Opens when the sun rises above this value. Ignored if the mode is “Same as…”; the copied month's value is used instead.
           default: 3
           selector:
             number:
@@ -626,11 +518,8 @@ blueprint:
               unit_of_measurement: "°"
               mode: slider
         jun_close_elevation:
-          name: Elevación solar de cierre / Closing sun elevation
-          description: |
-            Solo se usa en modo «Altura solar». Cierra cuando el sol baja por debajo de este valor. Se ignora si el modo es «Igual que…»; entonces se usa la del mes copiado.
-
-            Only used in “Sun elevation” mode. Closes when the sun sets below this value. Ignored if the mode is “Same as…”; the copied month's value is used instead.
+          name: Closing sun elevation
+          description: Only used in “Sun elevation” mode. Closes when the sun sets below this value. Ignored if the mode is “Same as…”; the copied month's value is used instead.
           default: -2
           selector:
             number:
@@ -640,69 +529,60 @@ blueprint:
               unit_of_measurement: "°"
               mode: slider
     jul_section:
-      name: Julio / July
+      name: July
       icon: mdi:calendar-month
       collapsed: true
       input:
         jul_mode:
-          name: Modo en julio / Mode in July
+          name: Mode in July
           default: sun
           selector:
             select:
               mode: dropdown
               options:
-                - label: Horario fijo / Fixed schedule
+                - label: Fixed schedule
                   value: time
-                - label: Altura solar / Sun elevation
+                - label: Sun elevation
                   value: sun
-                - label: Desactivado / Disabled
+                - label: Disabled
                   value: "off"
-                - label: Igual que enero / Same as January
+                - label: Same as January
                   value: "m1"
-                - label: Igual que febrero / Same as February
+                - label: Same as February
                   value: "m2"
-                - label: Igual que marzo / Same as March
+                - label: Same as March
                   value: "m3"
-                - label: Igual que abril / Same as April
+                - label: Same as April
                   value: "m4"
-                - label: Igual que mayo / Same as May
+                - label: Same as May
                   value: "m5"
-                - label: Igual que junio / Same as June
+                - label: Same as June
                   value: "m6"
-                - label: Igual que agosto / Same as August
+                - label: Same as August
                   value: "m8"
-                - label: Igual que septiembre / Same as September
+                - label: Same as September
                   value: "m9"
-                - label: Igual que octubre / Same as October
+                - label: Same as October
                   value: "m10"
-                - label: Igual que noviembre / Same as November
+                - label: Same as November
                   value: "m11"
-                - label: Igual que diciembre / Same as December
+                - label: Same as December
                   value: "m12"
         jul_open_time:
-          name: Hora de apertura / Opening time
-          description: |
-            Solo se usa en modo «Horario fijo». Se ignora si el modo es «Igual que…»; entonces se usa la del mes copiado.
-
-            Only used in “Fixed schedule” mode. Ignored if the mode is “Same as…”; the copied month's value is used instead.
+          name: Opening time
+          description: Only used in “Fixed schedule” mode. Ignored if the mode is “Same as…”; the copied month's value is used instead.
           default: "07:30:00"
           selector:
             time: {}
         jul_close_time:
-          name: Hora de cierre / Closing time
-          description: |
-            Solo se usa en modo «Horario fijo». Se ignora si el modo es «Igual que…»; entonces se usa la del mes copiado.
-
-            Only used in “Fixed schedule” mode. Ignored if the mode is “Same as…”; the copied month's value is used instead.
+          name: Closing time
+          description: Only used in “Fixed schedule” mode. Ignored if the mode is “Same as…”; the copied month's value is used instead.
           default: "21:30:00"
           selector:
             time: {}
         jul_open_elevation:
-          name: Elevación solar de apertura / Opening sun elevation
-          description: |
-            Solo se usa en modo «Altura solar». Abre cuando el sol sube por encima de este valor. Se ignora si el modo es «Igual que…»; entonces se usa la del mes copiado.
-
-            Only used in “Sun elevation” mode. Opens when the sun rises above this value. Ignored if the mode is “Same as…”; the copied month's value is used instead.
+          name: Opening sun elevation
+          description: Only used in “Sun elevation” mode. Opens when the sun rises above this value. Ignored if the mode is “Same as…”; the copied month's value is used instead.
           default: 3
           selector:
             number:
@@ -712,11 +592,8 @@ blueprint:
               unit_of_measurement: "°"
               mode: slider
         jul_close_elevation:
-          name: Elevación solar de cierre / Closing sun elevation
-          description: |
-            Solo se usa en modo «Altura solar». Cierra cuando el sol baja por debajo de este valor. Se ignora si el modo es «Igual que…»; entonces se usa la del mes copiado.
-
-            Only used in “Sun elevation” mode. Closes when the sun sets below this value. Ignored if the mode is “Same as…”; the copied month's value is used instead.
+          name: Closing sun elevation
+          description: Only used in “Sun elevation” mode. Closes when the sun sets below this value. Ignored if the mode is “Same as…”; the copied month's value is used instead.
           default: -2
           selector:
             number:
@@ -726,69 +603,60 @@ blueprint:
               unit_of_measurement: "°"
               mode: slider
     aug_section:
-      name: Agosto / August
+      name: August
       icon: mdi:calendar-month
       collapsed: true
       input:
         aug_mode:
-          name: Modo en agosto / Mode in August
+          name: Mode in August
           default: sun
           selector:
             select:
               mode: dropdown
               options:
-                - label: Horario fijo / Fixed schedule
+                - label: Fixed schedule
                   value: time
-                - label: Altura solar / Sun elevation
+                - label: Sun elevation
                   value: sun
-                - label: Desactivado / Disabled
+                - label: Disabled
                   value: "off"
-                - label: Igual que enero / Same as January
+                - label: Same as January
                   value: "m1"
-                - label: Igual que febrero / Same as February
+                - label: Same as February
                   value: "m2"
-                - label: Igual que marzo / Same as March
+                - label: Same as March
                   value: "m3"
-                - label: Igual que abril / Same as April
+                - label: Same as April
                   value: "m4"
-                - label: Igual que mayo / Same as May
+                - label: Same as May
                   value: "m5"
-                - label: Igual que junio / Same as June
+                - label: Same as June
                   value: "m6"
-                - label: Igual que julio / Same as July
+                - label: Same as July
                   value: "m7"
-                - label: Igual que septiembre / Same as September
+                - label: Same as September
                   value: "m9"
-                - label: Igual que octubre / Same as October
+                - label: Same as October
                   value: "m10"
-                - label: Igual que noviembre / Same as November
+                - label: Same as November
                   value: "m11"
-                - label: Igual que diciembre / Same as December
+                - label: Same as December
                   value: "m12"
         aug_open_time:
-          name: Hora de apertura / Opening time
-          description: |
-            Solo se usa en modo «Horario fijo». Se ignora si el modo es «Igual que…»; entonces se usa la del mes copiado.
-
-            Only used in “Fixed schedule” mode. Ignored if the mode is “Same as…”; the copied month's value is used instead.
+          name: Opening time
+          description: Only used in “Fixed schedule” mode. Ignored if the mode is “Same as…”; the copied month's value is used instead.
           default: "07:30:00"
           selector:
             time: {}
         aug_close_time:
-          name: Hora de cierre / Closing time
-          description: |
-            Solo se usa en modo «Horario fijo». Se ignora si el modo es «Igual que…»; entonces se usa la del mes copiado.
-
-            Only used in “Fixed schedule” mode. Ignored if the mode is “Same as…”; the copied month's value is used instead.
+          name: Closing time
+          description: Only used in “Fixed schedule” mode. Ignored if the mode is “Same as…”; the copied month's value is used instead.
           default: "21:00:00"
           selector:
             time: {}
         aug_open_elevation:
-          name: Elevación solar de apertura / Opening sun elevation
-          description: |
-            Solo se usa en modo «Altura solar». Abre cuando el sol sube por encima de este valor. Se ignora si el modo es «Igual que…»; entonces se usa la del mes copiado.
-
-            Only used in “Sun elevation” mode. Opens when the sun rises above this value. Ignored if the mode is “Same as…”; the copied month's value is used instead.
+          name: Opening sun elevation
+          description: Only used in “Sun elevation” mode. Opens when the sun rises above this value. Ignored if the mode is “Same as…”; the copied month's value is used instead.
           default: 3
           selector:
             number:
@@ -798,11 +666,8 @@ blueprint:
               unit_of_measurement: "°"
               mode: slider
         aug_close_elevation:
-          name: Elevación solar de cierre / Closing sun elevation
-          description: |
-            Solo se usa en modo «Altura solar». Cierra cuando el sol baja por debajo de este valor. Se ignora si el modo es «Igual que…»; entonces se usa la del mes copiado.
-
-            Only used in “Sun elevation” mode. Closes when the sun sets below this value. Ignored if the mode is “Same as…”; the copied month's value is used instead.
+          name: Closing sun elevation
+          description: Only used in “Sun elevation” mode. Closes when the sun sets below this value. Ignored if the mode is “Same as…”; the copied month's value is used instead.
           default: -2
           selector:
             number:
@@ -812,69 +677,60 @@ blueprint:
               unit_of_measurement: "°"
               mode: slider
     sep_section:
-      name: Septiembre / September
+      name: September
       icon: mdi:calendar-month
       collapsed: true
       input:
         sep_mode:
-          name: Modo en septiembre / Mode in September
+          name: Mode in September
           default: sun
           selector:
             select:
               mode: dropdown
               options:
-                - label: Horario fijo / Fixed schedule
+                - label: Fixed schedule
                   value: time
-                - label: Altura solar / Sun elevation
+                - label: Sun elevation
                   value: sun
-                - label: Desactivado / Disabled
+                - label: Disabled
                   value: "off"
-                - label: Igual que enero / Same as January
+                - label: Same as January
                   value: "m1"
-                - label: Igual que febrero / Same as February
+                - label: Same as February
                   value: "m2"
-                - label: Igual que marzo / Same as March
+                - label: Same as March
                   value: "m3"
-                - label: Igual que abril / Same as April
+                - label: Same as April
                   value: "m4"
-                - label: Igual que mayo / Same as May
+                - label: Same as May
                   value: "m5"
-                - label: Igual que junio / Same as June
+                - label: Same as June
                   value: "m6"
-                - label: Igual que julio / Same as July
+                - label: Same as July
                   value: "m7"
-                - label: Igual que agosto / Same as August
+                - label: Same as August
                   value: "m8"
-                - label: Igual que octubre / Same as October
+                - label: Same as October
                   value: "m10"
-                - label: Igual que noviembre / Same as November
+                - label: Same as November
                   value: "m11"
-                - label: Igual que diciembre / Same as December
+                - label: Same as December
                   value: "m12"
         sep_open_time:
-          name: Hora de apertura / Opening time
-          description: |
-            Solo se usa en modo «Horario fijo». Se ignora si el modo es «Igual que…»; entonces se usa la del mes copiado.
-
-            Only used in “Fixed schedule” mode. Ignored if the mode is “Same as…”; the copied month's value is used instead.
+          name: Opening time
+          description: Only used in “Fixed schedule” mode. Ignored if the mode is “Same as…”; the copied month's value is used instead.
           default: "07:45:00"
           selector:
             time: {}
         sep_close_time:
-          name: Hora de cierre / Closing time
-          description: |
-            Solo se usa en modo «Horario fijo». Se ignora si el modo es «Igual que…»; entonces se usa la del mes copiado.
-
-            Only used in “Fixed schedule” mode. Ignored if the mode is “Same as…”; the copied month's value is used instead.
+          name: Closing time
+          description: Only used in “Fixed schedule” mode. Ignored if the mode is “Same as…”; the copied month's value is used instead.
           default: "20:15:00"
           selector:
             time: {}
         sep_open_elevation:
-          name: Elevación solar de apertura / Opening sun elevation
-          description: |
-            Solo se usa en modo «Altura solar». Abre cuando el sol sube por encima de este valor. Se ignora si el modo es «Igual que…»; entonces se usa la del mes copiado.
-
-            Only used in “Sun elevation” mode. Opens when the sun rises above this value. Ignored if the mode is “Same as…”; the copied month's value is used instead.
+          name: Opening sun elevation
+          description: Only used in “Sun elevation” mode. Opens when the sun rises above this value. Ignored if the mode is “Same as…”; the copied month's value is used instead.
           default: 3
           selector:
             number:
@@ -884,11 +740,8 @@ blueprint:
               unit_of_measurement: "°"
               mode: slider
         sep_close_elevation:
-          name: Elevación solar de cierre / Closing sun elevation
-          description: |
-            Solo se usa en modo «Altura solar». Cierra cuando el sol baja por debajo de este valor. Se ignora si el modo es «Igual que…»; entonces se usa la del mes copiado.
-
-            Only used in “Sun elevation” mode. Closes when the sun sets below this value. Ignored if the mode is “Same as…”; the copied month's value is used instead.
+          name: Closing sun elevation
+          description: Only used in “Sun elevation” mode. Closes when the sun sets below this value. Ignored if the mode is “Same as…”; the copied month's value is used instead.
           default: -2
           selector:
             number:
@@ -898,69 +751,60 @@ blueprint:
               unit_of_measurement: "°"
               mode: slider
     oct_section:
-      name: Octubre / October
+      name: October
       icon: mdi:calendar-month
       collapsed: true
       input:
         oct_mode:
-          name: Modo en octubre / Mode in October
+          name: Mode in October
           default: sun
           selector:
             select:
               mode: dropdown
               options:
-                - label: Horario fijo / Fixed schedule
+                - label: Fixed schedule
                   value: time
-                - label: Altura solar / Sun elevation
+                - label: Sun elevation
                   value: sun
-                - label: Desactivado / Disabled
+                - label: Disabled
                   value: "off"
-                - label: Igual que enero / Same as January
+                - label: Same as January
                   value: "m1"
-                - label: Igual que febrero / Same as February
+                - label: Same as February
                   value: "m2"
-                - label: Igual que marzo / Same as March
+                - label: Same as March
                   value: "m3"
-                - label: Igual que abril / Same as April
+                - label: Same as April
                   value: "m4"
-                - label: Igual que mayo / Same as May
+                - label: Same as May
                   value: "m5"
-                - label: Igual que junio / Same as June
+                - label: Same as June
                   value: "m6"
-                - label: Igual que julio / Same as July
+                - label: Same as July
                   value: "m7"
-                - label: Igual que agosto / Same as August
+                - label: Same as August
                   value: "m8"
-                - label: Igual que septiembre / Same as September
+                - label: Same as September
                   value: "m9"
-                - label: Igual que noviembre / Same as November
+                - label: Same as November
                   value: "m11"
-                - label: Igual que diciembre / Same as December
+                - label: Same as December
                   value: "m12"
         oct_open_time:
-          name: Hora de apertura / Opening time
-          description: |
-            Solo se usa en modo «Horario fijo». Se ignora si el modo es «Igual que…»; entonces se usa la del mes copiado.
-
-            Only used in “Fixed schedule” mode. Ignored if the mode is “Same as…”; the copied month's value is used instead.
+          name: Opening time
+          description: Only used in “Fixed schedule” mode. Ignored if the mode is “Same as…”; the copied month's value is used instead.
           default: "08:00:00"
           selector:
             time: {}
         oct_close_time:
-          name: Hora de cierre / Closing time
-          description: |
-            Solo se usa en modo «Horario fijo». Se ignora si el modo es «Igual que…»; entonces se usa la del mes copiado.
-
-            Only used in “Fixed schedule” mode. Ignored if the mode is “Same as…”; the copied month's value is used instead.
+          name: Closing time
+          description: Only used in “Fixed schedule” mode. Ignored if the mode is “Same as…”; the copied month's value is used instead.
           default: "19:30:00"
           selector:
             time: {}
         oct_open_elevation:
-          name: Elevación solar de apertura / Opening sun elevation
-          description: |
-            Solo se usa en modo «Altura solar». Abre cuando el sol sube por encima de este valor. Se ignora si el modo es «Igual que…»; entonces se usa la del mes copiado.
-
-            Only used in “Sun elevation” mode. Opens when the sun rises above this value. Ignored if the mode is “Same as…”; the copied month's value is used instead.
+          name: Opening sun elevation
+          description: Only used in “Sun elevation” mode. Opens when the sun rises above this value. Ignored if the mode is “Same as…”; the copied month's value is used instead.
           default: 3
           selector:
             number:
@@ -970,11 +814,8 @@ blueprint:
               unit_of_measurement: "°"
               mode: slider
         oct_close_elevation:
-          name: Elevación solar de cierre / Closing sun elevation
-          description: |
-            Solo se usa en modo «Altura solar». Cierra cuando el sol baja por debajo de este valor. Se ignora si el modo es «Igual que…»; entonces se usa la del mes copiado.
-
-            Only used in “Sun elevation” mode. Closes when the sun sets below this value. Ignored if the mode is “Same as…”; the copied month's value is used instead.
+          name: Closing sun elevation
+          description: Only used in “Sun elevation” mode. Closes when the sun sets below this value. Ignored if the mode is “Same as…”; the copied month's value is used instead.
           default: -2
           selector:
             number:
@@ -984,69 +825,60 @@ blueprint:
               unit_of_measurement: "°"
               mode: slider
     nov_section:
-      name: Noviembre / November
+      name: November
       icon: mdi:calendar-month
       collapsed: true
       input:
         nov_mode:
-          name: Modo en noviembre / Mode in November
+          name: Mode in November
           default: sun
           selector:
             select:
               mode: dropdown
               options:
-                - label: Horario fijo / Fixed schedule
+                - label: Fixed schedule
                   value: time
-                - label: Altura solar / Sun elevation
+                - label: Sun elevation
                   value: sun
-                - label: Desactivado / Disabled
+                - label: Disabled
                   value: "off"
-                - label: Igual que enero / Same as January
+                - label: Same as January
                   value: "m1"
-                - label: Igual que febrero / Same as February
+                - label: Same as February
                   value: "m2"
-                - label: Igual que marzo / Same as March
+                - label: Same as March
                   value: "m3"
-                - label: Igual que abril / Same as April
+                - label: Same as April
                   value: "m4"
-                - label: Igual que mayo / Same as May
+                - label: Same as May
                   value: "m5"
-                - label: Igual que junio / Same as June
+                - label: Same as June
                   value: "m6"
-                - label: Igual que julio / Same as July
+                - label: Same as July
                   value: "m7"
-                - label: Igual que agosto / Same as August
+                - label: Same as August
                   value: "m8"
-                - label: Igual que septiembre / Same as September
+                - label: Same as September
                   value: "m9"
-                - label: Igual que octubre / Same as October
+                - label: Same as October
                   value: "m10"
-                - label: Igual que diciembre / Same as December
+                - label: Same as December
                   value: "m12"
         nov_open_time:
-          name: Hora de apertura / Opening time
-          description: |
-            Solo se usa en modo «Horario fijo». Se ignora si el modo es «Igual que…»; entonces se usa la del mes copiado.
-
-            Only used in “Fixed schedule” mode. Ignored if the mode is “Same as…”; the copied month's value is used instead.
+          name: Opening time
+          description: Only used in “Fixed schedule” mode. Ignored if the mode is “Same as…”; the copied month's value is used instead.
           default: "08:00:00"
           selector:
             time: {}
         nov_close_time:
-          name: Hora de cierre / Closing time
-          description: |
-            Solo se usa en modo «Horario fijo». Se ignora si el modo es «Igual que…»; entonces se usa la del mes copiado.
-
-            Only used in “Fixed schedule” mode. Ignored if the mode is “Same as…”; the copied month's value is used instead.
+          name: Closing time
+          description: Only used in “Fixed schedule” mode. Ignored if the mode is “Same as…”; the copied month's value is used instead.
           default: "18:30:00"
           selector:
             time: {}
         nov_open_elevation:
-          name: Elevación solar de apertura / Opening sun elevation
-          description: |
-            Solo se usa en modo «Altura solar». Abre cuando el sol sube por encima de este valor. Se ignora si el modo es «Igual que…»; entonces se usa la del mes copiado.
-
-            Only used in “Sun elevation” mode. Opens when the sun rises above this value. Ignored if the mode is “Same as…”; the copied month's value is used instead.
+          name: Opening sun elevation
+          description: Only used in “Sun elevation” mode. Opens when the sun rises above this value. Ignored if the mode is “Same as…”; the copied month's value is used instead.
           default: 3
           selector:
             number:
@@ -1056,11 +888,8 @@ blueprint:
               unit_of_measurement: "°"
               mode: slider
         nov_close_elevation:
-          name: Elevación solar de cierre / Closing sun elevation
-          description: |
-            Solo se usa en modo «Altura solar». Cierra cuando el sol baja por debajo de este valor. Se ignora si el modo es «Igual que…»; entonces se usa la del mes copiado.
-
-            Only used in “Sun elevation” mode. Closes when the sun sets below this value. Ignored if the mode is “Same as…”; the copied month's value is used instead.
+          name: Closing sun elevation
+          description: Only used in “Sun elevation” mode. Closes when the sun sets below this value. Ignored if the mode is “Same as…”; the copied month's value is used instead.
           default: -2
           selector:
             number:
@@ -1070,69 +899,60 @@ blueprint:
               unit_of_measurement: "°"
               mode: slider
     dec_section:
-      name: Diciembre / December
+      name: December
       icon: mdi:calendar-month
       collapsed: true
       input:
         dec_mode:
-          name: Modo en diciembre / Mode in December
+          name: Mode in December
           default: sun
           selector:
             select:
               mode: dropdown
               options:
-                - label: Horario fijo / Fixed schedule
+                - label: Fixed schedule
                   value: time
-                - label: Altura solar / Sun elevation
+                - label: Sun elevation
                   value: sun
-                - label: Desactivado / Disabled
+                - label: Disabled
                   value: "off"
-                - label: Igual que enero / Same as January
+                - label: Same as January
                   value: "m1"
-                - label: Igual que febrero / Same as February
+                - label: Same as February
                   value: "m2"
-                - label: Igual que marzo / Same as March
+                - label: Same as March
                   value: "m3"
-                - label: Igual que abril / Same as April
+                - label: Same as April
                   value: "m4"
-                - label: Igual que mayo / Same as May
+                - label: Same as May
                   value: "m5"
-                - label: Igual que junio / Same as June
+                - label: Same as June
                   value: "m6"
-                - label: Igual que julio / Same as July
+                - label: Same as July
                   value: "m7"
-                - label: Igual que agosto / Same as August
+                - label: Same as August
                   value: "m8"
-                - label: Igual que septiembre / Same as September
+                - label: Same as September
                   value: "m9"
-                - label: Igual que octubre / Same as October
+                - label: Same as October
                   value: "m10"
-                - label: Igual que noviembre / Same as November
+                - label: Same as November
                   value: "m11"
         dec_open_time:
-          name: Hora de apertura / Opening time
-          description: |
-            Solo se usa en modo «Horario fijo». Se ignora si el modo es «Igual que…»; entonces se usa la del mes copiado.
-
-            Only used in “Fixed schedule” mode. Ignored if the mode is “Same as…”; the copied month's value is used instead.
+          name: Opening time
+          description: Only used in “Fixed schedule” mode. Ignored if the mode is “Same as…”; the copied month's value is used instead.
           default: "08:15:00"
           selector:
             time: {}
         dec_close_time:
-          name: Hora de cierre / Closing time
-          description: |
-            Solo se usa en modo «Horario fijo». Se ignora si el modo es «Igual que…»; entonces se usa la del mes copiado.
-
-            Only used in “Fixed schedule” mode. Ignored if the mode is “Same as…”; the copied month's value is used instead.
+          name: Closing time
+          description: Only used in “Fixed schedule” mode. Ignored if the mode is “Same as…”; the copied month's value is used instead.
           default: "18:15:00"
           selector:
             time: {}
         dec_open_elevation:
-          name: Elevación solar de apertura / Opening sun elevation
-          description: |
-            Solo se usa en modo «Altura solar». Abre cuando el sol sube por encima de este valor. Se ignora si el modo es «Igual que…»; entonces se usa la del mes copiado.
-
-            Only used in “Sun elevation” mode. Opens when the sun rises above this value. Ignored if the mode is “Same as…”; the copied month's value is used instead.
+          name: Opening sun elevation
+          description: Only used in “Sun elevation” mode. Opens when the sun rises above this value. Ignored if the mode is “Same as…”; the copied month's value is used instead.
           default: 3
           selector:
             number:
@@ -1142,11 +962,8 @@ blueprint:
               unit_of_measurement: "°"
               mode: slider
         dec_close_elevation:
-          name: Elevación solar de cierre / Closing sun elevation
-          description: |
-            Solo se usa en modo «Altura solar». Cierra cuando el sol baja por debajo de este valor. Se ignora si el modo es «Igual que…»; entonces se usa la del mes copiado.
-
-            Only used in “Sun elevation” mode. Closes when the sun sets below this value. Ignored if the mode is “Same as…”; the copied month's value is used instead.
+          name: Closing sun elevation
+          description: Only used in “Sun elevation” mode. Closes when the sun sets below this value. Ignored if the mode is “Same as…”; the copied month's value is used instead.
           default: -2
           selector:
             number:
@@ -1156,8 +973,8 @@ blueprint:
               unit_of_measurement: "°"
               mode: slider
 
-# parallel: un cierre aplazado queda esperando a medianoche sin bloquear
-# las demás ejecuciones.
+# parallel: a postponed close waits until midnight without blocking
+# other runs.
 mode: parallel
 max: 10
 max_exceeded: silent
@@ -1226,7 +1043,7 @@ trigger_variables:
       close_elevation: !input dec_close_elevation
 
 triggers:
-  # Modo horario: estas plantillas se reevalúan cada minuto porque usan now().
+  # Fixed schedule mode: these templates are re-evaluated every minute because they use now().
   - trigger: template
     id: open
     value_template: >
@@ -1242,7 +1059,7 @@ triggers:
       {% set m = months[ns.i] %}
       {{ m.mode == 'time' and now().strftime('%H:%M') == (m.close_time | string)[:5] }}
 
-  # Modo altura solar: se reevalúan cuando sun.sun actualiza su elevación.
+  # Sun elevation mode: re-evaluated whenever sun.sun updates its elevation.
   - trigger: template
     id: open
     value_template: >
@@ -1300,7 +1117,7 @@ actions:
               - action: cover.close_cover
                 target: !input covers
             else:
-              # Cierre bloqueado por temperatura: aplazar hasta las 00:00.
+              # Close blocked by temperature: postpone until 00:00.
               - condition: template
                 value_template: "{{ midnight_close }}"
               - wait_for_trigger:

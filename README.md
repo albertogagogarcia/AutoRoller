@@ -1,57 +1,54 @@
 # AutoRoller
 
-**Español** · [English](README.en.md)
+Home Assistant blueprint to open and close your home's covers, choosing **for each month of the year** whether to use a fixed schedule or the sun elevation.
 
-Blueprint de Home Assistant para abrir y cerrar las persianas de casa eligiendo, **para cada mes del año**, si se usa un horario fijo o la altura solar.
+[![Import the blueprint into your Home Assistant](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2Falbertogagogarcia%2FAutoRoller%2Fmain%2Fblueprints%2Fautomation%2Fautoroller.yaml)
 
-[![Importar el blueprint en tu Home Assistant](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2Falbertogagogarcia%2FAutoRoller%2Fmain%2Fblueprints%2Fautomation%2Fautoroller.yaml)
+## Features
 
-## Funciones
+- **Mode per month**: fixed schedule, sun elevation or disabled, set month by month.
+- **Copy a month's schedule**: pick “Same as <month>” as the mode of any other month and it will use the same mode, times and elevations. If you change the source month, every month copying it changes too.
+- **Fixed schedule**: opening and closing time for each month.
+- **Sun elevation**: opens when the rising sun goes above the opening elevation and closes when the setting sun drops below the closing elevation (in degrees; 0° = horizon).
+- **Outdoor temperature limit** (optional): only closes if the outdoor temperature is below a threshold. Accepts a sensor or a `weather.*` entity.
+- **Close postponed to 00:00** (optional): if closing is blocked by temperature, the cover closes at midnight.
+- **Global switch** (optional): an `input_boolean` or `switch` helper that turns the automation on or off for all covers.
 
-- **Modo por mes**: horario fijo, altura solar o desactivado, configurable mes a mes.
-- **Copiar la programación de un mes**: elige «Igual que <mes>» en el modo de cualquier otro mes y usará el mismo modo, horas y elevaciones. Si cambias el mes de origen, cambian todos los que lo copian.
-- **Horario fijo**: hora de apertura y de cierre para cada mes.
-- **Altura solar**: abre cuando el sol, subiendo, supera la elevación de apertura y cierra cuando, bajando, cae por debajo de la de cierre (en grados; 0° = horizonte).
-- **Límite por temperatura exterior** (opcional): solo cierra si la temperatura exterior es inferior a un umbral. Admite un sensor o una entidad `weather.*`.
-- **Cierre aplazado a las 00:00** (opcional): si el cierre se bloquea por temperatura, la persiana se cierra a medianoche.
-- **Interruptor global** (opcional): un ayudante `input_boolean` o `switch` que activa o desactiva la automatización para todas las persianas.
-- **Bilingüe**: todos los textos del plano aparecen en español y en inglés.
+## Requirements
 
-## Requisitos
+- Home Assistant 2024.6 or later.
+- The **Sun** integration (`sun.sun`), enabled by default.
 
-- Home Assistant 2024.6 o posterior.
-- La integración **Sol** (`sun.sun`), activa por defecto.
+## Installation
 
-## Instalación
+**With the button**: click “Import the blueprint” above.
 
-**Con el botón**: pulsa «Importar el blueprint» de arriba.
+**Manually**: copy [`blueprints/automation/autoroller.yaml`](blueprints/automation/autoroller.yaml) to `config/blueprints/automation/autoroller/autoroller.yaml` and, in Settings → Automations & scenes → Blueprints, click “Reload”.
 
-**A mano**: copia [`blueprints/automation/autoroller.yaml`](blueprints/automation/autoroller.yaml) en `config/blueprints/automation/autoroller/autoroller.yaml` y, en Ajustes → Automatizaciones y escenas → Planos, pulsa «Recargar».
+Then create an automation from the **AutoRoller** blueprint.
 
-Después crea una automatización a partir del plano **AutoRoller**.
+## Global switch
 
-## Interruptor global
+The blueprint cannot create the helper; create it first:
 
-El plano no puede crear el ayudante; créalo antes:
-
-- **Interfaz:** Ajustes → Dispositivos y servicios → Ayudantes → Crear ayudante → Interruptor.
-- **YAML** (en `configuration.yaml` o en un paquete; después recarga los ayudantes o reinicia):
+- **UI:** Settings → Devices & services → Helpers → Create helper → Toggle.
+- **YAML** (in `configuration.yaml` or a package; then reload helpers or restart):
 
 ```yaml
 input_boolean:
-  automatizacion_persianas:
-    name: Automatización persianas
+  roller_automation:
+    name: Roller automation
     icon: mdi:window-shutter-auto
 ```
 
-Si solo tienes una automatización de persianas, también puedes dejar el campo vacío y encender o apagar la propia entidad `automation.*`.
+If you only have one cover automation, you can also leave the field empty and turn the `automation.*` entity itself on or off.
 
-## Limitaciones conocidas
+## Known limitations
 
-- Si Home Assistant se reinicia justo en el momento de abrir o cerrar, esa orden se pierde.
-- Un cierre aplazado a las 00:00 se pierde si Home Assistant se reinicia o se recargan las automatizaciones antes de medianoche.
-- Al volver a encender el interruptor global no se ejecuta lo que se saltó mientras estaba apagado.
+- If Home Assistant restarts right at the moment of opening or closing, that command is lost.
+- A close postponed to 00:00 is lost if Home Assistant restarts or automations are reloaded before midnight.
+- When the global switch is turned back on, whatever was skipped while it was off is not run.
 
-## Licencia
+## License
 
 [MIT](LICENSE) © 2026 Alberto Gago
