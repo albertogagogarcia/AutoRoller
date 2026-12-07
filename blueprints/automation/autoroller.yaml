@@ -1,0 +1,870 @@
+blueprint:
+  name: AutoRoller
+  description: >
+    Abre y cierra las persianas eligiendo, para cada mes del año, si se usa un
+    horario fijo o la altura solar (elevación del sol). Cada mes puede
+    desactivarse por separado.
+
+
+    **Modos por mes**
+
+    - **Horario**: abre y cierra a las horas indicadas.
+
+    - **Altura solar**: abre cuando el sol, subiendo, supera la elevación de
+    apertura y cierra cuando, bajando, cae por debajo de la elevación de cierre
+    (en grados; 0° = horizonte, valores negativos = sol bajo el horizonte).
+
+    - **Desactivado**: la automatización no hace nada ese mes.
+
+
+    Requiere la entidad `sun.sun` (integración Sol, activa por defecto).
+  domain: automation
+  author: Alberto Gago
+  source_url: https://github.com/albertogagogarcia/AutoRoller/blob/main/blueprints/automation/autoroller.yaml
+  homeassistant:
+    min_version: 2024.6.0
+  input:
+    general:
+      name: General
+      icon: mdi:window-shutter
+      input:
+        covers:
+          name: Persianas
+          description: Persianas (entidades, dispositivos o áreas) a controlar.
+          selector:
+            target:
+              entity:
+                - domain: cover
+        enable_entity:
+          name: Interruptor global (opcional)
+          description: |
+            Ayudante `input_boolean` (o `switch`) que activa o desactiva toda la automatización. Con él apagado no se abre ni se cierra ninguna persiana, ni siquiera un cierre aplazado a las 00:00. Déjalo vacío para que la automatización esté siempre activa (puedes apagarla igualmente desde su propia entidad `automation.*`).
+
+            El plano no puede crear el ayudante; créalo antes de una de estas formas:
+
+            - **Interfaz:** Ajustes → Dispositivos y servicios → Ayudantes → Crear ayudante → Interruptor.
+
+            - **YAML** (en `configuration.yaml` o en un paquete; después recarga los ayudantes o reinicia):
+
+            ```yaml
+            input_boolean:
+              automatizacion_persianas:
+                name: Automatización persianas
+                icon: mdi:window-shutter-auto
+            ```
+          default: ""
+          selector:
+            entity:
+              filter:
+                - domain:
+                    - input_boolean
+                    - switch
+        temp_sensor:
+          name: Sensor de temperatura exterior (opcional)
+          description: >
+            Si lo indicas, las persianas solo se cierran cuando la temperatura
+            exterior es inferior al umbral. Déjalo vacío para cerrar siempre.
+          default: ""
+          selector:
+            entity:
+              filter:
+                - domain:
+                    - sensor
+                    - weather
+        temp_threshold:
+          name: Umbral de temperatura para cerrar
+          description: Solo se cierra si la temperatura exterior es inferior a este valor.
+          default: 20
+          selector:
+            number:
+              min: -20
+              max: 45
+              step: 0.5
+              unit_of_measurement: "°C"
+              mode: box
+        temp_unavailable_close:
+          name: Cerrar si la temperatura no está disponible
+          description: Qué hacer si el sensor está indisponible o sin valor numérico.
+          default: true
+          selector:
+            boolean: {}
+        midnight_close:
+          name: Cerrar a las 00:00 si el cierre se bloqueó por temperatura
+          description: >
+            Si el cierre no se hace porque la temperatura exterior supera el
+            umbral, la persiana se cierra a medianoche sin volver a comprobar la
+            temperatura.
+          default: true
+          selector:
+            boolean: {}
+    jan_section:
+      name: Enero
+      icon: mdi:calendar-month
+      collapsed: true
+      input:
+        jan_mode:
+          name: Modo en enero
+          default: sun
+          selector:
+            select:
+              mode: dropdown
+              options:
+                - label: Horario fijo
+                  value: time
+                - label: Altura solar
+                  value: sun
+                - label: Desactivado
+                  value: "off"
+        jan_open_time:
+          name: Hora de apertura
+          description: Solo se usa en modo «Horario fijo».
+          default: "08:15:00"
+          selector:
+            time: {}
+        jan_close_time:
+          name: Hora de cierre
+          description: Solo se usa en modo «Horario fijo».
+          default: "18:30:00"
+          selector:
+            time: {}
+        jan_open_elevation:
+          name: Elevación solar de apertura
+          description: Solo se usa en modo «Altura solar». Abre cuando el sol sube por encima de este valor.
+          default: 3
+          selector:
+            number:
+              min: -18
+              max: 60
+              step: 0.5
+              unit_of_measurement: "°"
+              mode: slider
+        jan_close_elevation:
+          name: Elevación solar de cierre
+          description: Solo se usa en modo «Altura solar». Cierra cuando el sol baja por debajo de este valor.
+          default: -2
+          selector:
+            number:
+              min: -18
+              max: 60
+              step: 0.5
+              unit_of_measurement: "°"
+              mode: slider
+    feb_section:
+      name: Febrero
+      icon: mdi:calendar-month
+      collapsed: true
+      input:
+        feb_mode:
+          name: Modo en febrero
+          default: sun
+          selector:
+            select:
+              mode: dropdown
+              options:
+                - label: Horario fijo
+                  value: time
+                - label: Altura solar
+                  value: sun
+                - label: Desactivado
+                  value: "off"
+        feb_open_time:
+          name: Hora de apertura
+          description: Solo se usa en modo «Horario fijo».
+          default: "08:00:00"
+          selector:
+            time: {}
+        feb_close_time:
+          name: Hora de cierre
+          description: Solo se usa en modo «Horario fijo».
+          default: "19:00:00"
+          selector:
+            time: {}
+        feb_open_elevation:
+          name: Elevación solar de apertura
+          description: Solo se usa en modo «Altura solar». Abre cuando el sol sube por encima de este valor.
+          default: 3
+          selector:
+            number:
+              min: -18
+              max: 60
+              step: 0.5
+              unit_of_measurement: "°"
+              mode: slider
+        feb_close_elevation:
+          name: Elevación solar de cierre
+          description: Solo se usa en modo «Altura solar». Cierra cuando el sol baja por debajo de este valor.
+          default: -2
+          selector:
+            number:
+              min: -18
+              max: 60
+              step: 0.5
+              unit_of_measurement: "°"
+              mode: slider
+    mar_section:
+      name: Marzo
+      icon: mdi:calendar-month
+      collapsed: true
+      input:
+        mar_mode:
+          name: Modo en marzo
+          default: sun
+          selector:
+            select:
+              mode: dropdown
+              options:
+                - label: Horario fijo
+                  value: time
+                - label: Altura solar
+                  value: sun
+                - label: Desactivado
+                  value: "off"
+        mar_open_time:
+          name: Hora de apertura
+          description: Solo se usa en modo «Horario fijo».
+          default: "07:45:00"
+          selector:
+            time: {}
+        mar_close_time:
+          name: Hora de cierre
+          description: Solo se usa en modo «Horario fijo».
+          default: "19:30:00"
+          selector:
+            time: {}
+        mar_open_elevation:
+          name: Elevación solar de apertura
+          description: Solo se usa en modo «Altura solar». Abre cuando el sol sube por encima de este valor.
+          default: 3
+          selector:
+            number:
+              min: -18
+              max: 60
+              step: 0.5
+              unit_of_measurement: "°"
+              mode: slider
+        mar_close_elevation:
+          name: Elevación solar de cierre
+          description: Solo se usa en modo «Altura solar». Cierra cuando el sol baja por debajo de este valor.
+          default: -2
+          selector:
+            number:
+              min: -18
+              max: 60
+              step: 0.5
+              unit_of_measurement: "°"
+              mode: slider
+    apr_section:
+      name: Abril
+      icon: mdi:calendar-month
+      collapsed: true
+      input:
+        apr_mode:
+          name: Modo en abril
+          default: sun
+          selector:
+            select:
+              mode: dropdown
+              options:
+                - label: Horario fijo
+                  value: time
+                - label: Altura solar
+                  value: sun
+                - label: Desactivado
+                  value: "off"
+        apr_open_time:
+          name: Hora de apertura
+          description: Solo se usa en modo «Horario fijo».
+          default: "07:30:00"
+          selector:
+            time: {}
+        apr_close_time:
+          name: Hora de cierre
+          description: Solo se usa en modo «Horario fijo».
+          default: "20:30:00"
+          selector:
+            time: {}
+        apr_open_elevation:
+          name: Elevación solar de apertura
+          description: Solo se usa en modo «Altura solar». Abre cuando el sol sube por encima de este valor.
+          default: 3
+          selector:
+            number:
+              min: -18
+              max: 60
+              step: 0.5
+              unit_of_measurement: "°"
+              mode: slider
+        apr_close_elevation:
+          name: Elevación solar de cierre
+          description: Solo se usa en modo «Altura solar». Cierra cuando el sol baja por debajo de este valor.
+          default: -2
+          selector:
+            number:
+              min: -18
+              max: 60
+              step: 0.5
+              unit_of_measurement: "°"
+              mode: slider
+    may_section:
+      name: Mayo
+      icon: mdi:calendar-month
+      collapsed: true
+      input:
+        may_mode:
+          name: Modo en mayo
+          default: sun
+          selector:
+            select:
+              mode: dropdown
+              options:
+                - label: Horario fijo
+                  value: time
+                - label: Altura solar
+                  value: sun
+                - label: Desactivado
+                  value: "off"
+        may_open_time:
+          name: Hora de apertura
+          description: Solo se usa en modo «Horario fijo».
+          default: "07:30:00"
+          selector:
+            time: {}
+        may_close_time:
+          name: Hora de cierre
+          description: Solo se usa en modo «Horario fijo».
+          default: "21:00:00"
+          selector:
+            time: {}
+        may_open_elevation:
+          name: Elevación solar de apertura
+          description: Solo se usa en modo «Altura solar». Abre cuando el sol sube por encima de este valor.
+          default: 3
+          selector:
+            number:
+              min: -18
+              max: 60
+              step: 0.5
+              unit_of_measurement: "°"
+              mode: slider
+        may_close_elevation:
+          name: Elevación solar de cierre
+          description: Solo se usa en modo «Altura solar». Cierra cuando el sol baja por debajo de este valor.
+          default: -2
+          selector:
+            number:
+              min: -18
+              max: 60
+              step: 0.5
+              unit_of_measurement: "°"
+              mode: slider
+    jun_section:
+      name: Junio
+      icon: mdi:calendar-month
+      collapsed: true
+      input:
+        jun_mode:
+          name: Modo en junio
+          default: sun
+          selector:
+            select:
+              mode: dropdown
+              options:
+                - label: Horario fijo
+                  value: time
+                - label: Altura solar
+                  value: sun
+                - label: Desactivado
+                  value: "off"
+        jun_open_time:
+          name: Hora de apertura
+          description: Solo se usa en modo «Horario fijo».
+          default: "07:30:00"
+          selector:
+            time: {}
+        jun_close_time:
+          name: Hora de cierre
+          description: Solo se usa en modo «Horario fijo».
+          default: "21:30:00"
+          selector:
+            time: {}
+        jun_open_elevation:
+          name: Elevación solar de apertura
+          description: Solo se usa en modo «Altura solar». Abre cuando el sol sube por encima de este valor.
+          default: 3
+          selector:
+            number:
+              min: -18
+              max: 60
+              step: 0.5
+              unit_of_measurement: "°"
+              mode: slider
+        jun_close_elevation:
+          name: Elevación solar de cierre
+          description: Solo se usa en modo «Altura solar». Cierra cuando el sol baja por debajo de este valor.
+          default: -2
+          selector:
+            number:
+              min: -18
+              max: 60
+              step: 0.5
+              unit_of_measurement: "°"
+              mode: slider
+    jul_section:
+      name: Julio
+      icon: mdi:calendar-month
+      collapsed: true
+      input:
+        jul_mode:
+          name: Modo en julio
+          default: sun
+          selector:
+            select:
+              mode: dropdown
+              options:
+                - label: Horario fijo
+                  value: time
+                - label: Altura solar
+                  value: sun
+                - label: Desactivado
+                  value: "off"
+        jul_open_time:
+          name: Hora de apertura
+          description: Solo se usa en modo «Horario fijo».
+          default: "07:30:00"
+          selector:
+            time: {}
+        jul_close_time:
+          name: Hora de cierre
+          description: Solo se usa en modo «Horario fijo».
+          default: "21:30:00"
+          selector:
+            time: {}
+        jul_open_elevation:
+          name: Elevación solar de apertura
+          description: Solo se usa en modo «Altura solar». Abre cuando el sol sube por encima de este valor.
+          default: 3
+          selector:
+            number:
+              min: -18
+              max: 60
+              step: 0.5
+              unit_of_measurement: "°"
+              mode: slider
+        jul_close_elevation:
+          name: Elevación solar de cierre
+          description: Solo se usa en modo «Altura solar». Cierra cuando el sol baja por debajo de este valor.
+          default: -2
+          selector:
+            number:
+              min: -18
+              max: 60
+              step: 0.5
+              unit_of_measurement: "°"
+              mode: slider
+    aug_section:
+      name: Agosto
+      icon: mdi:calendar-month
+      collapsed: true
+      input:
+        aug_mode:
+          name: Modo en agosto
+          default: sun
+          selector:
+            select:
+              mode: dropdown
+              options:
+                - label: Horario fijo
+                  value: time
+                - label: Altura solar
+                  value: sun
+                - label: Desactivado
+                  value: "off"
+        aug_open_time:
+          name: Hora de apertura
+          description: Solo se usa en modo «Horario fijo».
+          default: "07:30:00"
+          selector:
+            time: {}
+        aug_close_time:
+          name: Hora de cierre
+          description: Solo se usa en modo «Horario fijo».
+          default: "21:00:00"
+          selector:
+            time: {}
+        aug_open_elevation:
+          name: Elevación solar de apertura
+          description: Solo se usa en modo «Altura solar». Abre cuando el sol sube por encima de este valor.
+          default: 3
+          selector:
+            number:
+              min: -18
+              max: 60
+              step: 0.5
+              unit_of_measurement: "°"
+              mode: slider
+        aug_close_elevation:
+          name: Elevación solar de cierre
+          description: Solo se usa en modo «Altura solar». Cierra cuando el sol baja por debajo de este valor.
+          default: -2
+          selector:
+            number:
+              min: -18
+              max: 60
+              step: 0.5
+              unit_of_measurement: "°"
+              mode: slider
+    sep_section:
+      name: Septiembre
+      icon: mdi:calendar-month
+      collapsed: true
+      input:
+        sep_mode:
+          name: Modo en septiembre
+          default: sun
+          selector:
+            select:
+              mode: dropdown
+              options:
+                - label: Horario fijo
+                  value: time
+                - label: Altura solar
+                  value: sun
+                - label: Desactivado
+                  value: "off"
+        sep_open_time:
+          name: Hora de apertura
+          description: Solo se usa en modo «Horario fijo».
+          default: "07:45:00"
+          selector:
+            time: {}
+        sep_close_time:
+          name: Hora de cierre
+          description: Solo se usa en modo «Horario fijo».
+          default: "20:15:00"
+          selector:
+            time: {}
+        sep_open_elevation:
+          name: Elevación solar de apertura
+          description: Solo se usa en modo «Altura solar». Abre cuando el sol sube por encima de este valor.
+          default: 3
+          selector:
+            number:
+              min: -18
+              max: 60
+              step: 0.5
+              unit_of_measurement: "°"
+              mode: slider
+        sep_close_elevation:
+          name: Elevación solar de cierre
+          description: Solo se usa en modo «Altura solar». Cierra cuando el sol baja por debajo de este valor.
+          default: -2
+          selector:
+            number:
+              min: -18
+              max: 60
+              step: 0.5
+              unit_of_measurement: "°"
+              mode: slider
+    oct_section:
+      name: Octubre
+      icon: mdi:calendar-month
+      collapsed: true
+      input:
+        oct_mode:
+          name: Modo en octubre
+          default: sun
+          selector:
+            select:
+              mode: dropdown
+              options:
+                - label: Horario fijo
+                  value: time
+                - label: Altura solar
+                  value: sun
+                - label: Desactivado
+                  value: "off"
+        oct_open_time:
+          name: Hora de apertura
+          description: Solo se usa en modo «Horario fijo».
+          default: "08:00:00"
+          selector:
+            time: {}
+        oct_close_time:
+          name: Hora de cierre
+          description: Solo se usa en modo «Horario fijo».
+          default: "19:30:00"
+          selector:
+            time: {}
+        oct_open_elevation:
+          name: Elevación solar de apertura
+          description: Solo se usa en modo «Altura solar». Abre cuando el sol sube por encima de este valor.
+          default: 3
+          selector:
+            number:
+              min: -18
+              max: 60
+              step: 0.5
+              unit_of_measurement: "°"
+              mode: slider
+        oct_close_elevation:
+          name: Elevación solar de cierre
+          description: Solo se usa en modo «Altura solar». Cierra cuando el sol baja por debajo de este valor.
+          default: -2
+          selector:
+            number:
+              min: -18
+              max: 60
+              step: 0.5
+              unit_of_measurement: "°"
+              mode: slider
+    nov_section:
+      name: Noviembre
+      icon: mdi:calendar-month
+      collapsed: true
+      input:
+        nov_mode:
+          name: Modo en noviembre
+          default: sun
+          selector:
+            select:
+              mode: dropdown
+              options:
+                - label: Horario fijo
+                  value: time
+                - label: Altura solar
+                  value: sun
+                - label: Desactivado
+                  value: "off"
+        nov_open_time:
+          name: Hora de apertura
+          description: Solo se usa en modo «Horario fijo».
+          default: "08:00:00"
+          selector:
+            time: {}
+        nov_close_time:
+          name: Hora de cierre
+          description: Solo se usa en modo «Horario fijo».
+          default: "18:30:00"
+          selector:
+            time: {}
+        nov_open_elevation:
+          name: Elevación solar de apertura
+          description: Solo se usa en modo «Altura solar». Abre cuando el sol sube por encima de este valor.
+          default: 3
+          selector:
+            number:
+              min: -18
+              max: 60
+              step: 0.5
+              unit_of_measurement: "°"
+              mode: slider
+        nov_close_elevation:
+          name: Elevación solar de cierre
+          description: Solo se usa en modo «Altura solar». Cierra cuando el sol baja por debajo de este valor.
+          default: -2
+          selector:
+            number:
+              min: -18
+              max: 60
+              step: 0.5
+              unit_of_measurement: "°"
+              mode: slider
+    dec_section:
+      name: Diciembre
+      icon: mdi:calendar-month
+      collapsed: true
+      input:
+        dec_mode:
+          name: Modo en diciembre
+          default: sun
+          selector:
+            select:
+              mode: dropdown
+              options:
+                - label: Horario fijo
+                  value: time
+                - label: Altura solar
+                  value: sun
+                - label: Desactivado
+                  value: "off"
+        dec_open_time:
+          name: Hora de apertura
+          description: Solo se usa en modo «Horario fijo».
+          default: "08:15:00"
+          selector:
+            time: {}
+        dec_close_time:
+          name: Hora de cierre
+          description: Solo se usa en modo «Horario fijo».
+          default: "18:15:00"
+          selector:
+            time: {}
+        dec_open_elevation:
+          name: Elevación solar de apertura
+          description: Solo se usa en modo «Altura solar». Abre cuando el sol sube por encima de este valor.
+          default: 3
+          selector:
+            number:
+              min: -18
+              max: 60
+              step: 0.5
+              unit_of_measurement: "°"
+              mode: slider
+        dec_close_elevation:
+          name: Elevación solar de cierre
+          description: Solo se usa en modo «Altura solar». Cierra cuando el sol baja por debajo de este valor.
+          default: -2
+          selector:
+            number:
+              min: -18
+              max: 60
+              step: 0.5
+              unit_of_measurement: "°"
+              mode: slider
+
+# parallel: un cierre aplazado queda esperando a medianoche sin bloquear
+# las demás ejecuciones.
+mode: parallel
+max: 10
+max_exceeded: silent
+
+trigger_variables:
+  months:
+    - mode: !input jan_mode
+      open_time: !input jan_open_time
+      close_time: !input jan_close_time
+      open_elevation: !input jan_open_elevation
+      close_elevation: !input jan_close_elevation
+    - mode: !input feb_mode
+      open_time: !input feb_open_time
+      close_time: !input feb_close_time
+      open_elevation: !input feb_open_elevation
+      close_elevation: !input feb_close_elevation
+    - mode: !input mar_mode
+      open_time: !input mar_open_time
+      close_time: !input mar_close_time
+      open_elevation: !input mar_open_elevation
+      close_elevation: !input mar_close_elevation
+    - mode: !input apr_mode
+      open_time: !input apr_open_time
+      close_time: !input apr_close_time
+      open_elevation: !input apr_open_elevation
+      close_elevation: !input apr_close_elevation
+    - mode: !input may_mode
+      open_time: !input may_open_time
+      close_time: !input may_close_time
+      open_elevation: !input may_open_elevation
+      close_elevation: !input may_close_elevation
+    - mode: !input jun_mode
+      open_time: !input jun_open_time
+      close_time: !input jun_close_time
+      open_elevation: !input jun_open_elevation
+      close_elevation: !input jun_close_elevation
+    - mode: !input jul_mode
+      open_time: !input jul_open_time
+      close_time: !input jul_close_time
+      open_elevation: !input jul_open_elevation
+      close_elevation: !input jul_close_elevation
+    - mode: !input aug_mode
+      open_time: !input aug_open_time
+      close_time: !input aug_close_time
+      open_elevation: !input aug_open_elevation
+      close_elevation: !input aug_close_elevation
+    - mode: !input sep_mode
+      open_time: !input sep_open_time
+      close_time: !input sep_close_time
+      open_elevation: !input sep_open_elevation
+      close_elevation: !input sep_close_elevation
+    - mode: !input oct_mode
+      open_time: !input oct_open_time
+      close_time: !input oct_close_time
+      open_elevation: !input oct_open_elevation
+      close_elevation: !input oct_close_elevation
+    - mode: !input nov_mode
+      open_time: !input nov_open_time
+      close_time: !input nov_close_time
+      open_elevation: !input nov_open_elevation
+      close_elevation: !input nov_close_elevation
+    - mode: !input dec_mode
+      open_time: !input dec_open_time
+      close_time: !input dec_close_time
+      open_elevation: !input dec_open_elevation
+      close_elevation: !input dec_close_elevation
+
+triggers:
+  # Modo horario: estas plantillas se reevalúan cada minuto porque usan now().
+  - trigger: template
+    id: open
+    value_template: >
+      {% set m = months[now().month - 1] %}
+      {{ m.mode == 'time' and now().strftime('%H:%M') == (m.open_time | string)[:5] }}
+  - trigger: template
+    id: close
+    value_template: >
+      {% set m = months[now().month - 1] %}
+      {{ m.mode == 'time' and now().strftime('%H:%M') == (m.close_time | string)[:5] }}
+
+  # Modo altura solar: se reevalúan cuando sun.sun actualiza su elevación.
+  - trigger: template
+    id: open
+    value_template: >
+      {% set m = months[now().month - 1] %}
+      {{ m.mode == 'sun'
+         and state_attr('sun.sun', 'rising') == true
+         and state_attr('sun.sun', 'elevation') | float(-90) >= m.open_elevation | float(0) }}
+  - trigger: template
+    id: close
+    value_template: >
+      {% set m = months[now().month - 1] %}
+      {{ m.mode == 'sun'
+         and state_attr('sun.sun', 'rising') == false
+         and state_attr('sun.sun', 'elevation') | float(90) <= m.close_elevation | float(0) }}
+
+variables:
+  enable_entity: !input enable_entity
+  temp_sensor: !input temp_sensor
+  temp_threshold: !input temp_threshold
+  temp_unavailable_close: !input temp_unavailable_close
+  midnight_close: !input midnight_close
+  outdoor_temp: >
+    {% if not temp_sensor %}none
+    {% elif temp_sensor.startswith('weather.') %}{{ state_attr(temp_sensor, 'temperature') }}
+    {% else %}{{ states(temp_sensor) }}{% endif %}
+  close_allowed: >
+    {% if not temp_sensor %}true
+    {% elif outdoor_temp | is_number %}{{ outdoor_temp | float < temp_threshold | float }}
+    {% else %}{{ temp_unavailable_close }}{% endif %}
+
+conditions:
+  - condition: template
+    value_template: "{{ not enable_entity or is_state(enable_entity, 'on') }}"
+
+actions:
+  - choose:
+      - conditions:
+          - condition: trigger
+            id: open
+        sequence:
+          - action: cover.open_cover
+            target: !input covers
+      - conditions:
+          - condition: trigger
+            id: close
+        sequence:
+          - if:
+              - condition: template
+                value_template: "{{ close_allowed }}"
+            then:
+              - action: cover.close_cover
+                target: !input covers
+            else:
+              # Cierre bloqueado por temperatura: aplazar hasta las 00:00.
+              - condition: template
+                value_template: "{{ midnight_close }}"
+              - wait_for_trigger:
+                  - trigger: time
+                    at: "00:00:00"
+              - condition: template
+                value_template: "{{ not enable_entity or is_state(enable_entity, 'on') }}"
+              - action: cover.close_cover
+                target: !input covers
