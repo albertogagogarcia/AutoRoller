@@ -2,7 +2,7 @@
 
 [English](README.md) · **Español**
 
-Blueprint de Home Assistant para abrir y cerrar las persianas de casa eligiendo, **para cada mes del año**, si se usa un horario fijo o la altura solar.
+Blueprint de Home Assistant para abrir y cerrar las persianas de casa de manera automática, eligiendo, **para cada mes del año**, si se usa un horario fijo o la altura solar.
 
 [![Importar el blueprint en tu Home Assistant](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2Falbertogagogarcia%2FAutoRoller%2Fmain%2Fblueprints%2Fautomation%2Fautoroller.yaml)
 
