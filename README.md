@@ -1,5 +1,7 @@
 # AutoRoller
 
+**English** · [Español](README.es.md)
+
 Home Assistant blueprint to open and close your home's covers, choosing **for each month of the year** whether to use a fixed schedule or the sun elevation.
 
 [![Import the blueprint into your Home Assistant](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2Falbertogagogarcia%2FAutoRoller%2Fmain%2Fblueprints%2Fautomation%2Fautoroller.yaml)
