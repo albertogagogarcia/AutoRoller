@@ -1,4 +1,4 @@
-# AutoRoller 1.0
+# AutoRoller
 
 **English** · [Español](README.es.md)
 
