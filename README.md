@@ -13,6 +13,7 @@ Home Assistant blueprint to open and close your home's covers, choosing **for ea
 - **Outdoor temperature limit** (optional): only closes if the outdoor temperature is below a threshold. Accepts a sensor or a `weather.*` entity.
 - **Close postponed to 00:00** (optional): if closing is blocked by temperature, the cover closes at midnight.
 - **Global switch** (optional): an `input_boolean` or `switch` helper that turns the automation on or off for all covers.
+- **Bilingual blueprint**: every text in the blueprint is shown in Spanish and English.
 
 ## Requirements
 
