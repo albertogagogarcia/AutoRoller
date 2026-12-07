@@ -16,6 +16,9 @@ blueprint:
 
     - **Desactivado**: la automatización no hace nada ese mes.
 
+    - **Igual que otro mes**: usa el modo, las horas y las elevaciones de ese
+    mes. Así puedes configurar un mes y copiar su programación al resto.
+
 
     Requiere la entidad `sun.sun` (integración Sol, activa por defecto).
   domain: automation
@@ -115,6 +118,28 @@ blueprint:
                   value: sun
                 - label: Desactivado
                   value: "off"
+                - label: Igual que febrero
+                  value: "m2"
+                - label: Igual que marzo
+                  value: "m3"
+                - label: Igual que abril
+                  value: "m4"
+                - label: Igual que mayo
+                  value: "m5"
+                - label: Igual que junio
+                  value: "m6"
+                - label: Igual que julio
+                  value: "m7"
+                - label: Igual que agosto
+                  value: "m8"
+                - label: Igual que septiembre
+                  value: "m9"
+                - label: Igual que octubre
+                  value: "m10"
+                - label: Igual que noviembre
+                  value: "m11"
+                - label: Igual que diciembre
+                  value: "m12"
         jan_open_time:
           name: Hora de apertura
           description: Solo se usa en modo «Horario fijo».
@@ -167,6 +192,28 @@ blueprint:
                   value: sun
                 - label: Desactivado
                   value: "off"
+                - label: Igual que enero
+                  value: "m1"
+                - label: Igual que marzo
+                  value: "m3"
+                - label: Igual que abril
+                  value: "m4"
+                - label: Igual que mayo
+                  value: "m5"
+                - label: Igual que junio
+                  value: "m6"
+                - label: Igual que julio
+                  value: "m7"
+                - label: Igual que agosto
+                  value: "m8"
+                - label: Igual que septiembre
+                  value: "m9"
+                - label: Igual que octubre
+                  value: "m10"
+                - label: Igual que noviembre
+                  value: "m11"
+                - label: Igual que diciembre
+                  value: "m12"
         feb_open_time:
           name: Hora de apertura
           description: Solo se usa en modo «Horario fijo».
@@ -219,6 +266,28 @@ blueprint:
                   value: sun
                 - label: Desactivado
                   value: "off"
+                - label: Igual que enero
+                  value: "m1"
+                - label: Igual que febrero
+                  value: "m2"
+                - label: Igual que abril
+                  value: "m4"
+                - label: Igual que mayo
+                  value: "m5"
+                - label: Igual que junio
+                  value: "m6"
+                - label: Igual que julio
+                  value: "m7"
+                - label: Igual que agosto
+                  value: "m8"
+                - label: Igual que septiembre
+                  value: "m9"
+                - label: Igual que octubre
+                  value: "m10"
+                - label: Igual que noviembre
+                  value: "m11"
+                - label: Igual que diciembre
+                  value: "m12"
         mar_open_time:
           name: Hora de apertura
           description: Solo se usa en modo «Horario fijo».
@@ -271,6 +340,28 @@ blueprint:
                   value: sun
                 - label: Desactivado
                   value: "off"
+                - label: Igual que enero
+                  value: "m1"
+                - label: Igual que febrero
+                  value: "m2"
+                - label: Igual que marzo
+                  value: "m3"
+                - label: Igual que mayo
+                  value: "m5"
+                - label: Igual que junio
+                  value: "m6"
+                - label: Igual que julio
+                  value: "m7"
+                - label: Igual que agosto
+                  value: "m8"
+                - label: Igual que septiembre
+                  value: "m9"
+                - label: Igual que octubre
+                  value: "m10"
+                - label: Igual que noviembre
+                  value: "m11"
+                - label: Igual que diciembre
+                  value: "m12"
         apr_open_time:
           name: Hora de apertura
           description: Solo se usa en modo «Horario fijo».
@@ -323,6 +414,28 @@ blueprint:
                   value: sun
                 - label: Desactivado
                   value: "off"
+                - label: Igual que enero
+                  value: "m1"
+                - label: Igual que febrero
+                  value: "m2"
+                - label: Igual que marzo
+                  value: "m3"
+                - label: Igual que abril
+                  value: "m4"
+                - label: Igual que junio
+                  value: "m6"
+                - label: Igual que julio
+                  value: "m7"
+                - label: Igual que agosto
+                  value: "m8"
+                - label: Igual que septiembre
+                  value: "m9"
+                - label: Igual que octubre
+                  value: "m10"
+                - label: Igual que noviembre
+                  value: "m11"
+                - label: Igual que diciembre
+                  value: "m12"
         may_open_time:
           name: Hora de apertura
           description: Solo se usa en modo «Horario fijo».
@@ -375,6 +488,28 @@ blueprint:
                   value: sun
                 - label: Desactivado
                   value: "off"
+                - label: Igual que enero
+                  value: "m1"
+                - label: Igual que febrero
+                  value: "m2"
+                - label: Igual que marzo
+                  value: "m3"
+                - label: Igual que abril
+                  value: "m4"
+                - label: Igual que mayo
+                  value: "m5"
+                - label: Igual que julio
+                  value: "m7"
+                - label: Igual que agosto
+                  value: "m8"
+                - label: Igual que septiembre
+                  value: "m9"
+                - label: Igual que octubre
+                  value: "m10"
+                - label: Igual que noviembre
+                  value: "m11"
+                - label: Igual que diciembre
+                  value: "m12"
         jun_open_time:
           name: Hora de apertura
           description: Solo se usa en modo «Horario fijo».
@@ -427,6 +562,28 @@ blueprint:
                   value: sun
                 - label: Desactivado
                   value: "off"
+                - label: Igual que enero
+                  value: "m1"
+                - label: Igual que febrero
+                  value: "m2"
+                - label: Igual que marzo
+                  value: "m3"
+                - label: Igual que abril
+                  value: "m4"
+                - label: Igual que mayo
+                  value: "m5"
+                - label: Igual que junio
+                  value: "m6"
+                - label: Igual que agosto
+                  value: "m8"
+                - label: Igual que septiembre
+                  value: "m9"
+                - label: Igual que octubre
+                  value: "m10"
+                - label: Igual que noviembre
+                  value: "m11"
+                - label: Igual que diciembre
+                  value: "m12"
         jul_open_time:
           name: Hora de apertura
           description: Solo se usa en modo «Horario fijo».
@@ -479,6 +636,28 @@ blueprint:
                   value: sun
                 - label: Desactivado
                   value: "off"
+                - label: Igual que enero
+                  value: "m1"
+                - label: Igual que febrero
+                  value: "m2"
+                - label: Igual que marzo
+                  value: "m3"
+                - label: Igual que abril
+                  value: "m4"
+                - label: Igual que mayo
+                  value: "m5"
+                - label: Igual que junio
+                  value: "m6"
+                - label: Igual que julio
+                  value: "m7"
+                - label: Igual que septiembre
+                  value: "m9"
+                - label: Igual que octubre
+                  value: "m10"
+                - label: Igual que noviembre
+                  value: "m11"
+                - label: Igual que diciembre
+                  value: "m12"
         aug_open_time:
           name: Hora de apertura
           description: Solo se usa en modo «Horario fijo».
@@ -531,6 +710,28 @@ blueprint:
                   value: sun
                 - label: Desactivado
                   value: "off"
+                - label: Igual que enero
+                  value: "m1"
+                - label: Igual que febrero
+                  value: "m2"
+                - label: Igual que marzo
+                  value: "m3"
+                - label: Igual que abril
+                  value: "m4"
+                - label: Igual que mayo
+                  value: "m5"
+                - label: Igual que junio
+                  value: "m6"
+                - label: Igual que julio
+                  value: "m7"
+                - label: Igual que agosto
+                  value: "m8"
+                - label: Igual que octubre
+                  value: "m10"
+                - label: Igual que noviembre
+                  value: "m11"
+                - label: Igual que diciembre
+                  value: "m12"
         sep_open_time:
           name: Hora de apertura
           description: Solo se usa en modo «Horario fijo».
@@ -583,6 +784,28 @@ blueprint:
                   value: sun
                 - label: Desactivado
                   value: "off"
+                - label: Igual que enero
+                  value: "m1"
+                - label: Igual que febrero
+                  value: "m2"
+                - label: Igual que marzo
+                  value: "m3"
+                - label: Igual que abril
+                  value: "m4"
+                - label: Igual que mayo
+                  value: "m5"
+                - label: Igual que junio
+                  value: "m6"
+                - label: Igual que julio
+                  value: "m7"
+                - label: Igual que agosto
+                  value: "m8"
+                - label: Igual que septiembre
+                  value: "m9"
+                - label: Igual que noviembre
+                  value: "m11"
+                - label: Igual que diciembre
+                  value: "m12"
         oct_open_time:
           name: Hora de apertura
           description: Solo se usa en modo «Horario fijo».
@@ -635,6 +858,28 @@ blueprint:
                   value: sun
                 - label: Desactivado
                   value: "off"
+                - label: Igual que enero
+                  value: "m1"
+                - label: Igual que febrero
+                  value: "m2"
+                - label: Igual que marzo
+                  value: "m3"
+                - label: Igual que abril
+                  value: "m4"
+                - label: Igual que mayo
+                  value: "m5"
+                - label: Igual que junio
+                  value: "m6"
+                - label: Igual que julio
+                  value: "m7"
+                - label: Igual que agosto
+                  value: "m8"
+                - label: Igual que septiembre
+                  value: "m9"
+                - label: Igual que octubre
+                  value: "m10"
+                - label: Igual que diciembre
+                  value: "m12"
         nov_open_time:
           name: Hora de apertura
           description: Solo se usa en modo «Horario fijo».
@@ -687,6 +932,28 @@ blueprint:
                   value: sun
                 - label: Desactivado
                   value: "off"
+                - label: Igual que enero
+                  value: "m1"
+                - label: Igual que febrero
+                  value: "m2"
+                - label: Igual que marzo
+                  value: "m3"
+                - label: Igual que abril
+                  value: "m4"
+                - label: Igual que mayo
+                  value: "m5"
+                - label: Igual que junio
+                  value: "m6"
+                - label: Igual que julio
+                  value: "m7"
+                - label: Igual que agosto
+                  value: "m8"
+                - label: Igual que septiembre
+                  value: "m9"
+                - label: Igual que octubre
+                  value: "m10"
+                - label: Igual que noviembre
+                  value: "m11"
         dec_open_time:
           name: Hora de apertura
           description: Solo se usa en modo «Horario fijo».
@@ -796,26 +1063,34 @@ triggers:
   - trigger: template
     id: open
     value_template: >
-      {% set m = months[now().month - 1] %}
+      {% set ns = namespace(i=now().month - 1) %}
+      {% for _ in range(12) if months[ns.i].mode is string and months[ns.i].mode.startswith('m') %}{% set ns.i = months[ns.i].mode[1:] | int(1) - 1 %}{% endfor %}
+      {% set m = months[ns.i] %}
       {{ m.mode == 'time' and now().strftime('%H:%M') == (m.open_time | string)[:5] }}
   - trigger: template
     id: close
     value_template: >
-      {% set m = months[now().month - 1] %}
+      {% set ns = namespace(i=now().month - 1) %}
+      {% for _ in range(12) if months[ns.i].mode is string and months[ns.i].mode.startswith('m') %}{% set ns.i = months[ns.i].mode[1:] | int(1) - 1 %}{% endfor %}
+      {% set m = months[ns.i] %}
       {{ m.mode == 'time' and now().strftime('%H:%M') == (m.close_time | string)[:5] }}
 
   # Modo altura solar: se reevalúan cuando sun.sun actualiza su elevación.
   - trigger: template
     id: open
     value_template: >
-      {% set m = months[now().month - 1] %}
+      {% set ns = namespace(i=now().month - 1) %}
+      {% for _ in range(12) if months[ns.i].mode is string and months[ns.i].mode.startswith('m') %}{% set ns.i = months[ns.i].mode[1:] | int(1) - 1 %}{% endfor %}
+      {% set m = months[ns.i] %}
       {{ m.mode == 'sun'
          and state_attr('sun.sun', 'rising') == true
          and state_attr('sun.sun', 'elevation') | float(-90) >= m.open_elevation | float(0) }}
   - trigger: template
     id: close
     value_template: >
-      {% set m = months[now().month - 1] %}
+      {% set ns = namespace(i=now().month - 1) %}
+      {% for _ in range(12) if months[ns.i].mode is string and months[ns.i].mode.startswith('m') %}{% set ns.i = months[ns.i].mode[1:] | int(1) - 1 %}{% endfor %}
+      {% set m = months[ns.i] %}
       {{ m.mode == 'sun'
          and state_attr('sun.sun', 'rising') == false
          and state_attr('sun.sun', 'elevation') | float(90) <= m.close_elevation | float(0) }}

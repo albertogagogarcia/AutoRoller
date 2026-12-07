@@ -7,6 +7,7 @@ Blueprint de Home Assistant para abrir y cerrar las persianas de casa eligiendo,
 ## Funciones
 
 - **Modo por mes**: horario fijo, altura solar o desactivado, configurable mes a mes.
+- **Copiar la programación de un mes**: elige «Igual que <mes>» en el modo de cualquier otro mes y usará el mismo modo, horas y elevaciones. Si cambias el mes de origen, cambian todos los que lo copian.
 - **Horario fijo**: hora de apertura y de cierre para cada mes.
 - **Altura solar**: abre cuando el sol, subiendo, supera la elevación de apertura y cierra cuando, bajando, cae por debajo de la de cierre (en grados; 0° = horizonte).
 - **Límite por temperatura exterior** (opcional): solo cierra si la temperatura exterior es inferior a un umbral. Admite un sensor o una entidad `weather.*`.
