@@ -142,19 +142,19 @@ blueprint:
                   value: "m12"
         jan_open_time:
           name: Hora de apertura
-          description: Solo se usa en modo «Horario fijo».
+          description: Solo se usa en modo «Horario fijo». Se ignora si el modo es «Igual que…»; entonces se usa la del mes copiado.
           default: "08:15:00"
           selector:
             time: {}
         jan_close_time:
           name: Hora de cierre
-          description: Solo se usa en modo «Horario fijo».
+          description: Solo se usa en modo «Horario fijo». Se ignora si el modo es «Igual que…»; entonces se usa la del mes copiado.
           default: "18:30:00"
           selector:
             time: {}
         jan_open_elevation:
           name: Elevación solar de apertura
-          description: Solo se usa en modo «Altura solar». Abre cuando el sol sube por encima de este valor.
+          description: Solo se usa en modo «Altura solar». Abre cuando el sol sube por encima de este valor. Se ignora si el modo es «Igual que…»; entonces se usa la del mes copiado.
           default: 3
           selector:
             number:
@@ -165,7 +165,7 @@ blueprint:
               mode: slider
         jan_close_elevation:
           name: Elevación solar de cierre
-          description: Solo se usa en modo «Altura solar». Cierra cuando el sol baja por debajo de este valor.
+          description: Solo se usa en modo «Altura solar». Cierra cuando el sol baja por debajo de este valor. Se ignora si el modo es «Igual que…»; entonces se usa la del mes copiado.
           default: -2
           selector:
             number:
@@ -216,19 +216,19 @@ blueprint:
                   value: "m12"
         feb_open_time:
           name: Hora de apertura
-          description: Solo se usa en modo «Horario fijo».
+          description: Solo se usa en modo «Horario fijo». Se ignora si el modo es «Igual que…»; entonces se usa la del mes copiado.
           default: "08:00:00"
           selector:
             time: {}
         feb_close_time:
           name: Hora de cierre
-          description: Solo se usa en modo «Horario fijo».
+          description: Solo se usa en modo «Horario fijo». Se ignora si el modo es «Igual que…»; entonces se usa la del mes copiado.
           default: "19:00:00"
           selector:
             time: {}
         feb_open_elevation:
           name: Elevación solar de apertura
-          description: Solo se usa en modo «Altura solar». Abre cuando el sol sube por encima de este valor.
+          description: Solo se usa en modo «Altura solar». Abre cuando el sol sube por encima de este valor. Se ignora si el modo es «Igual que…»; entonces se usa la del mes copiado.
           default: 3
           selector:
             number:
@@ -239,7 +239,7 @@ blueprint:
               mode: slider
         feb_close_elevation:
           name: Elevación solar de cierre
-          description: Solo se usa en modo «Altura solar». Cierra cuando el sol baja por debajo de este valor.
+          description: Solo se usa en modo «Altura solar». Cierra cuando el sol baja por debajo de este valor. Se ignora si el modo es «Igual que…»; entonces se usa la del mes copiado.
           default: -2
           selector:
             number:
@@ -290,19 +290,19 @@ blueprint:
                   value: "m12"
         mar_open_time:
           name: Hora de apertura
-          description: Solo se usa en modo «Horario fijo».
+          description: Solo se usa en modo «Horario fijo». Se ignora si el modo es «Igual que…»; entonces se usa la del mes copiado.
           default: "07:45:00"
           selector:
             time: {}
         mar_close_time:
           name: Hora de cierre
-          description: Solo se usa en modo «Horario fijo».
+          description: Solo se usa en modo «Horario fijo». Se ignora si el modo es «Igual que…»; entonces se usa la del mes copiado.
           default: "19:30:00"
           selector:
             time: {}
         mar_open_elevation:
           name: Elevación solar de apertura
-          description: Solo se usa en modo «Altura solar». Abre cuando el sol sube por encima de este valor.
+          description: Solo se usa en modo «Altura solar». Abre cuando el sol sube por encima de este valor. Se ignora si el modo es «Igual que…»; entonces se usa la del mes copiado.
           default: 3
           selector:
             number:
@@ -313,7 +313,7 @@ blueprint:
               mode: slider
         mar_close_elevation:
           name: Elevación solar de cierre
-          description: Solo se usa en modo «Altura solar». Cierra cuando el sol baja por debajo de este valor.
+          description: Solo se usa en modo «Altura solar». Cierra cuando el sol baja por debajo de este valor. Se ignora si el modo es «Igual que…»; entonces se usa la del mes copiado.
           default: -2
           selector:
             number:
@@ -364,19 +364,19 @@ blueprint:
                   value: "m12"
         apr_open_time:
           name: Hora de apertura
-          description: Solo se usa en modo «Horario fijo».
+          description: Solo se usa en modo «Horario fijo». Se ignora si el modo es «Igual que…»; entonces se usa la del mes copiado.
           default: "07:30:00"
           selector:
             time: {}
         apr_close_time:
           name: Hora de cierre
-          description: Solo se usa en modo «Horario fijo».
+          description: Solo se usa en modo «Horario fijo». Se ignora si el modo es «Igual que…»; entonces se usa la del mes copiado.
           default: "20:30:00"
           selector:
             time: {}
         apr_open_elevation:
           name: Elevación solar de apertura
-          description: Solo se usa en modo «Altura solar». Abre cuando el sol sube por encima de este valor.
+          description: Solo se usa en modo «Altura solar». Abre cuando el sol sube por encima de este valor. Se ignora si el modo es «Igual que…»; entonces se usa la del mes copiado.
           default: 3
           selector:
             number:
@@ -387,7 +387,7 @@ blueprint:
               mode: slider
         apr_close_elevation:
           name: Elevación solar de cierre
-          description: Solo se usa en modo «Altura solar». Cierra cuando el sol baja por debajo de este valor.
+          description: Solo se usa en modo «Altura solar». Cierra cuando el sol baja por debajo de este valor. Se ignora si el modo es «Igual que…»; entonces se usa la del mes copiado.
           default: -2
           selector:
             number:
@@ -438,19 +438,19 @@ blueprint:
                   value: "m12"
         may_open_time:
           name: Hora de apertura
-          description: Solo se usa en modo «Horario fijo».
+          description: Solo se usa en modo «Horario fijo». Se ignora si el modo es «Igual que…»; entonces se usa la del mes copiado.
           default: "07:30:00"
           selector:
             time: {}
         may_close_time:
           name: Hora de cierre
-          description: Solo se usa en modo «Horario fijo».
+          description: Solo se usa en modo «Horario fijo». Se ignora si el modo es «Igual que…»; entonces se usa la del mes copiado.
           default: "21:00:00"
           selector:
             time: {}
         may_open_elevation:
           name: Elevación solar de apertura
-          description: Solo se usa en modo «Altura solar». Abre cuando el sol sube por encima de este valor.
+          description: Solo se usa en modo «Altura solar». Abre cuando el sol sube por encima de este valor. Se ignora si el modo es «Igual que…»; entonces se usa la del mes copiado.
           default: 3
           selector:
             number:
@@ -461,7 +461,7 @@ blueprint:
               mode: slider
         may_close_elevation:
           name: Elevación solar de cierre
-          description: Solo se usa en modo «Altura solar». Cierra cuando el sol baja por debajo de este valor.
+          description: Solo se usa en modo «Altura solar». Cierra cuando el sol baja por debajo de este valor. Se ignora si el modo es «Igual que…»; entonces se usa la del mes copiado.
           default: -2
           selector:
             number:
@@ -512,19 +512,19 @@ blueprint:
                   value: "m12"
         jun_open_time:
           name: Hora de apertura
-          description: Solo se usa en modo «Horario fijo».
+          description: Solo se usa en modo «Horario fijo». Se ignora si el modo es «Igual que…»; entonces se usa la del mes copiado.
           default: "07:30:00"
           selector:
             time: {}
         jun_close_time:
           name: Hora de cierre
-          description: Solo se usa en modo «Horario fijo».
+          description: Solo se usa en modo «Horario fijo». Se ignora si el modo es «Igual que…»; entonces se usa la del mes copiado.
           default: "21:30:00"
           selector:
             time: {}
         jun_open_elevation:
           name: Elevación solar de apertura
-          description: Solo se usa en modo «Altura solar». Abre cuando el sol sube por encima de este valor.
+          description: Solo se usa en modo «Altura solar». Abre cuando el sol sube por encima de este valor. Se ignora si el modo es «Igual que…»; entonces se usa la del mes copiado.
           default: 3
           selector:
             number:
@@ -535,7 +535,7 @@ blueprint:
               mode: slider
         jun_close_elevation:
           name: Elevación solar de cierre
-          description: Solo se usa en modo «Altura solar». Cierra cuando el sol baja por debajo de este valor.
+          description: Solo se usa en modo «Altura solar». Cierra cuando el sol baja por debajo de este valor. Se ignora si el modo es «Igual que…»; entonces se usa la del mes copiado.
           default: -2
           selector:
             number:
@@ -586,19 +586,19 @@ blueprint:
                   value: "m12"
         jul_open_time:
           name: Hora de apertura
-          description: Solo se usa en modo «Horario fijo».
+          description: Solo se usa en modo «Horario fijo». Se ignora si el modo es «Igual que…»; entonces se usa la del mes copiado.
           default: "07:30:00"
           selector:
             time: {}
         jul_close_time:
           name: Hora de cierre
-          description: Solo se usa en modo «Horario fijo».
+          description: Solo se usa en modo «Horario fijo». Se ignora si el modo es «Igual que…»; entonces se usa la del mes copiado.
           default: "21:30:00"
           selector:
             time: {}
         jul_open_elevation:
           name: Elevación solar de apertura
-          description: Solo se usa en modo «Altura solar». Abre cuando el sol sube por encima de este valor.
+          description: Solo se usa en modo «Altura solar». Abre cuando el sol sube por encima de este valor. Se ignora si el modo es «Igual que…»; entonces se usa la del mes copiado.
           default: 3
           selector:
             number:
@@ -609,7 +609,7 @@ blueprint:
               mode: slider
         jul_close_elevation:
           name: Elevación solar de cierre
-          description: Solo se usa en modo «Altura solar». Cierra cuando el sol baja por debajo de este valor.
+          description: Solo se usa en modo «Altura solar». Cierra cuando el sol baja por debajo de este valor. Se ignora si el modo es «Igual que…»; entonces se usa la del mes copiado.
           default: -2
           selector:
             number:
@@ -660,19 +660,19 @@ blueprint:
                   value: "m12"
         aug_open_time:
           name: Hora de apertura
-          description: Solo se usa en modo «Horario fijo».
+          description: Solo se usa en modo «Horario fijo». Se ignora si el modo es «Igual que…»; entonces se usa la del mes copiado.
           default: "07:30:00"
           selector:
             time: {}
         aug_close_time:
           name: Hora de cierre
-          description: Solo se usa en modo «Horario fijo».
+          description: Solo se usa en modo «Horario fijo». Se ignora si el modo es «Igual que…»; entonces se usa la del mes copiado.
           default: "21:00:00"
           selector:
             time: {}
         aug_open_elevation:
           name: Elevación solar de apertura
-          description: Solo se usa en modo «Altura solar». Abre cuando el sol sube por encima de este valor.
+          description: Solo se usa en modo «Altura solar». Abre cuando el sol sube por encima de este valor. Se ignora si el modo es «Igual que…»; entonces se usa la del mes copiado.
           default: 3
           selector:
             number:
@@ -683,7 +683,7 @@ blueprint:
               mode: slider
         aug_close_elevation:
           name: Elevación solar de cierre
-          description: Solo se usa en modo «Altura solar». Cierra cuando el sol baja por debajo de este valor.
+          description: Solo se usa en modo «Altura solar». Cierra cuando el sol baja por debajo de este valor. Se ignora si el modo es «Igual que…»; entonces se usa la del mes copiado.
           default: -2
           selector:
             number:
@@ -734,19 +734,19 @@ blueprint:
                   value: "m12"
         sep_open_time:
           name: Hora de apertura
-          description: Solo se usa en modo «Horario fijo».
+          description: Solo se usa en modo «Horario fijo». Se ignora si el modo es «Igual que…»; entonces se usa la del mes copiado.
           default: "07:45:00"
           selector:
             time: {}
         sep_close_time:
           name: Hora de cierre
-          description: Solo se usa en modo «Horario fijo».
+          description: Solo se usa en modo «Horario fijo». Se ignora si el modo es «Igual que…»; entonces se usa la del mes copiado.
           default: "20:15:00"
           selector:
             time: {}
         sep_open_elevation:
           name: Elevación solar de apertura
-          description: Solo se usa en modo «Altura solar». Abre cuando el sol sube por encima de este valor.
+          description: Solo se usa en modo «Altura solar». Abre cuando el sol sube por encima de este valor. Se ignora si el modo es «Igual que…»; entonces se usa la del mes copiado.
           default: 3
           selector:
             number:
@@ -757,7 +757,7 @@ blueprint:
               mode: slider
         sep_close_elevation:
           name: Elevación solar de cierre
-          description: Solo se usa en modo «Altura solar». Cierra cuando el sol baja por debajo de este valor.
+          description: Solo se usa en modo «Altura solar». Cierra cuando el sol baja por debajo de este valor. Se ignora si el modo es «Igual que…»; entonces se usa la del mes copiado.
           default: -2
           selector:
             number:
@@ -808,19 +808,19 @@ blueprint:
                   value: "m12"
         oct_open_time:
           name: Hora de apertura
-          description: Solo se usa en modo «Horario fijo».
+          description: Solo se usa en modo «Horario fijo». Se ignora si el modo es «Igual que…»; entonces se usa la del mes copiado.
           default: "08:00:00"
           selector:
             time: {}
         oct_close_time:
           name: Hora de cierre
-          description: Solo se usa en modo «Horario fijo».
+          description: Solo se usa en modo «Horario fijo». Se ignora si el modo es «Igual que…»; entonces se usa la del mes copiado.
           default: "19:30:00"
           selector:
             time: {}
         oct_open_elevation:
           name: Elevación solar de apertura
-          description: Solo se usa en modo «Altura solar». Abre cuando el sol sube por encima de este valor.
+          description: Solo se usa en modo «Altura solar». Abre cuando el sol sube por encima de este valor. Se ignora si el modo es «Igual que…»; entonces se usa la del mes copiado.
           default: 3
           selector:
             number:
@@ -831,7 +831,7 @@ blueprint:
               mode: slider
         oct_close_elevation:
           name: Elevación solar de cierre
-          description: Solo se usa en modo «Altura solar». Cierra cuando el sol baja por debajo de este valor.
+          description: Solo se usa en modo «Altura solar». Cierra cuando el sol baja por debajo de este valor. Se ignora si el modo es «Igual que…»; entonces se usa la del mes copiado.
           default: -2
           selector:
             number:
@@ -882,19 +882,19 @@ blueprint:
                   value: "m12"
         nov_open_time:
           name: Hora de apertura
-          description: Solo se usa en modo «Horario fijo».
+          description: Solo se usa en modo «Horario fijo». Se ignora si el modo es «Igual que…»; entonces se usa la del mes copiado.
           default: "08:00:00"
           selector:
             time: {}
         nov_close_time:
           name: Hora de cierre
-          description: Solo se usa en modo «Horario fijo».
+          description: Solo se usa en modo «Horario fijo». Se ignora si el modo es «Igual que…»; entonces se usa la del mes copiado.
           default: "18:30:00"
           selector:
             time: {}
         nov_open_elevation:
           name: Elevación solar de apertura
-          description: Solo se usa en modo «Altura solar». Abre cuando el sol sube por encima de este valor.
+          description: Solo se usa en modo «Altura solar». Abre cuando el sol sube por encima de este valor. Se ignora si el modo es «Igual que…»; entonces se usa la del mes copiado.
           default: 3
           selector:
             number:
@@ -905,7 +905,7 @@ blueprint:
               mode: slider
         nov_close_elevation:
           name: Elevación solar de cierre
-          description: Solo se usa en modo «Altura solar». Cierra cuando el sol baja por debajo de este valor.
+          description: Solo se usa en modo «Altura solar». Cierra cuando el sol baja por debajo de este valor. Se ignora si el modo es «Igual que…»; entonces se usa la del mes copiado.
           default: -2
           selector:
             number:
@@ -956,19 +956,19 @@ blueprint:
                   value: "m11"
         dec_open_time:
           name: Hora de apertura
-          description: Solo se usa en modo «Horario fijo».
+          description: Solo se usa en modo «Horario fijo». Se ignora si el modo es «Igual que…»; entonces se usa la del mes copiado.
           default: "08:15:00"
           selector:
             time: {}
         dec_close_time:
           name: Hora de cierre
-          description: Solo se usa en modo «Horario fijo».
+          description: Solo se usa en modo «Horario fijo». Se ignora si el modo es «Igual que…»; entonces se usa la del mes copiado.
           default: "18:15:00"
           selector:
             time: {}
         dec_open_elevation:
           name: Elevación solar de apertura
-          description: Solo se usa en modo «Altura solar». Abre cuando el sol sube por encima de este valor.
+          description: Solo se usa en modo «Altura solar». Abre cuando el sol sube por encima de este valor. Se ignora si el modo es «Igual que…»; entonces se usa la del mes copiado.
           default: 3
           selector:
             number:
@@ -979,7 +979,7 @@ blueprint:
               mode: slider
         dec_close_elevation:
           name: Elevación solar de cierre
-          description: Solo se usa en modo «Altura solar». Cierra cuando el sol baja por debajo de este valor.
+          description: Solo se usa en modo «Altura solar». Cierra cuando el sol baja por debajo de este valor. Se ignora si el modo es «Igual que…»; entonces se usa la del mes copiado.
           default: -2
           selector:
             number:
