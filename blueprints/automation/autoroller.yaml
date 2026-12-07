@@ -20,7 +20,7 @@ blueprint:
     Requiere la entidad `sun.sun` (integración Sol, activa por defecto).
   domain: automation
   author: Alberto Gago
-  source_url: https://github.com/albertogagogarcia/AutoRoller/blob/main/blueprints/automation/autoroller.yaml
+  source_url: https://raw.githubusercontent.com/albertogagogarcia/AutoRoller/main/blueprints/automation/autoroller.yaml
   homeassistant:
     min_version: 2024.6.0
   input:
