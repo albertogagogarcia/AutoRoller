@@ -2,16 +2,17 @@
 
 **English** · [Español](README.es.md)
 
-Home Assistant blueprint to automatically open and close your home's blinds/rollers, choosing **for each month of the year** whether to use a fixed schedule or the sun elevation.
+Home Assistant blueprint to automatically open and close your home's blinds/rollers, choosing **for each month of the year** whether to use a fixed schedule, the sun elevation or the minutes from sunrise/sunset.
 
 [![Import the blueprint into your Home Assistant](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2Falbertogagogarcia%2FAutoRoller%2Fmain%2Fblueprints%2Fautomation%2Fautoroller.yaml)
 
 ## Features
 
-- **Mode per month**: fixed schedule, sun elevation or disabled, set month by month.
-- **Copy a month's schedule**: pick “Same as <month>” as the mode of any other month and it will use the same mode, times and elevations. If you change the source month, every month copying it changes too.
+- **Mode per month**: fixed schedule, sun elevation, minutes from sunrise/sunset or disabled, set month by month.
+- **Copy a month's schedule**: pick “Same as <month>” as the mode of any other month and it will use the same mode, times, elevations and minutes. If you change the source month, every month copying it changes too.
 - **Fixed schedule**: opening and closing time for each month.
 - **Sun elevation**: opens when the rising sun goes above the opening elevation and closes when the setting sun drops below the closing elevation (in degrees; 0° = horizon).
+- **Minutes from sunrise/sunset**: opens the given minutes after sunrise and closes the given minutes after sunset. Negative values act before the event (e.g. `-30` = half an hour before). Accurate to within a minute or two.
 - **Outdoor temperature limit** (optional): only closes if the outdoor temperature is below a threshold. Accepts a sensor or a `weather.*` entity.
 - **Close postponed to 00:00** (optional): if closing is blocked by temperature, the cover closes at midnight.
 - **Global switch** (optional): an `input_boolean` or `switch` helper that turns the automation on or off for all covers.

@@ -2,16 +2,17 @@
 
 [English](README.md) · **Español**
 
-Blueprint de Home Assistant para abrir y cerrar las persianas y/o los estores de casa de manera automática, eligiendo, **para cada mes del año**, si se usa un horario fijo o la altura solar.
+Blueprint de Home Assistant para abrir y cerrar las persianas y/o los estores de casa de manera automática, eligiendo, **para cada mes del año**, si se usa un horario fijo, la altura solar o los minutos desde el alba/ocaso.
 
 [![Importar el blueprint en tu Home Assistant](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2Falbertogagogarcia%2FAutoRoller%2Fmain%2Fblueprints%2Fautomation%2Fautoroller.yaml)
 
 ## Funciones
 
-- **Modo por mes**: horario fijo, altura solar o desactivado, configurable mes a mes.
-- **Copiar la programación de un mes**: elige «Igual que <mes>» en el modo de cualquier otro mes y usará el mismo modo, horas y elevaciones. Si cambias el mes de origen, cambian todos los que lo copian.
+- **Modo por mes**: horario fijo, altura solar, minutos desde el alba/ocaso o desactivado, configurable mes a mes.
+- **Copiar la programación de un mes**: elige «Igual que <mes>» en el modo de cualquier otro mes y usará el mismo modo, horas, elevaciones y minutos. Si cambias el mes de origen, cambian todos los que lo copian.
 - **Horario fijo**: hora de apertura y de cierre para cada mes.
 - **Altura solar**: abre cuando el sol, subiendo, supera la elevación de apertura y cierra cuando, bajando, cae por debajo de la de cierre (en grados; 0° = horizonte).
+- **Minutos desde el alba/ocaso**: abre los minutos indicados después de la salida del sol y cierra los minutos indicados después de la puesta. Con valores negativos actúa antes del evento (p. ej. `-30` = media hora antes). Precisión de uno o dos minutos.
 - **Límite por temperatura exterior** (opcional): solo cierra si la temperatura exterior es inferior a un umbral. Admite un sensor o una entidad `weather.*`.
 - **Cierre aplazado a las 00:00** (opcional): si el cierre se bloquea por temperatura, la persiana se cierra a medianoche.
 - **Interruptor global** (opcional): un ayudante `input_boolean` o `switch` que activa o desactiva la automatización para todas las persianas.

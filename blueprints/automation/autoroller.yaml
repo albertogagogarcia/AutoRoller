@@ -9,8 +9,9 @@ blueprint:
 
     - **Horario fijo**: abre y cierra a las horas indicadas.
     - **Altura solar**: abre cuando el sol, subiendo, supera la elevación de apertura y cierra cuando, bajando, cae por debajo de la elevación de cierre (en grados; 0° = horizonte, valores negativos = sol bajo el horizonte).
+    - **Minutos desde el alba/ocaso**: abre los minutos indicados después de la salida del sol y cierra los minutos indicados después de la puesta. Con valores negativos, actúa antes del evento.
     - **Desactivado**: la automatización no hace nada ese mes.
-    - **Igual que otro mes**: usa el modo, las horas y las elevaciones de ese mes. Así puedes configurar un mes y copiar su programación al resto.
+    - **Igual que otro mes**: usa el modo, las horas, las elevaciones y los minutos de ese mes. Así puedes configurar un mes y copiar su programación al resto.
 
     Requiere la entidad `sun.sun` (integración Sol, activa por defecto).
 
@@ -24,8 +25,9 @@ blueprint:
 
     - **Fixed schedule**: opens and closes at the given times.
     - **Sun elevation**: opens when the rising sun goes above the opening elevation and closes when the setting sun drops below the closing elevation (in degrees; 0° = horizon, negative values = sun below the horizon).
+    - **Minutes from sunrise/sunset**: opens the given minutes after sunrise and closes the given minutes after sunset. Negative values act before the event.
     - **Disabled**: the automation does nothing that month.
-    - **Same as another month**: uses that month's mode, times and elevations. This way you can configure one month and copy its schedule to the others.
+    - **Same as another month**: uses that month's mode, times, elevations and minutes. This way you can configure one month and copy its schedule to the others.
 
     Requires the `sun.sun` entity (Sun integration, enabled by default).
   domain: automation
@@ -139,6 +141,8 @@ blueprint:
                   value: time
                 - label: Altura solar / Sun elevation
                   value: sun
+                - label: Minutos desde el alba/ocaso / Minutes from sunrise/sunset
+                  value: sun_event
                 - label: Desactivado / Disabled
                   value: "off"
                 - label: Igual que febrero / Same as February
@@ -209,6 +213,34 @@ blueprint:
               step: 0.5
               unit_of_measurement: "°"
               mode: slider
+        jan_open_offset:
+          name: Minutos desde el alba para abrir / Opening minutes from sunrise
+          description: |
+            Solo se usa en modo «Minutos desde el alba/ocaso». Minutos respecto a la salida del sol. Positivo = después; negativo = antes; 0 = en el momento. Se ignora si el modo es «Igual que…»; entonces se usan los del mes copiado.
+
+            Only used in “Minutes from sunrise/sunset” mode. Minutes relative to sunrise. Positive = after; negative = before; 0 = at the event. Ignored if the mode is “Same as…”; the copied month's value is used instead.
+          default: 0
+          selector:
+            number:
+              min: -240
+              max: 240
+              step: 1
+              unit_of_measurement: min
+              mode: box
+        jan_close_offset:
+          name: Minutos desde el ocaso para cerrar / Closing minutes from sunset
+          description: |
+            Solo se usa en modo «Minutos desde el alba/ocaso». Minutos respecto a la puesta del sol. Positivo = después; negativo = antes; 0 = en el momento. Se ignora si el modo es «Igual que…»; entonces se usan los del mes copiado.
+
+            Only used in “Minutes from sunrise/sunset” mode. Minutes relative to sunset. Positive = after; negative = before; 0 = at the event. Ignored if the mode is “Same as…”; the copied month's value is used instead.
+          default: 0
+          selector:
+            number:
+              min: -240
+              max: 240
+              step: 1
+              unit_of_measurement: min
+              mode: box
     feb_section:
       name: Febrero / February
       icon: mdi:calendar-month
@@ -225,6 +257,8 @@ blueprint:
                   value: time
                 - label: Altura solar / Sun elevation
                   value: sun
+                - label: Minutos desde el alba/ocaso / Minutes from sunrise/sunset
+                  value: sun_event
                 - label: Desactivado / Disabled
                   value: "off"
                 - label: Igual que enero / Same as January
@@ -295,6 +329,34 @@ blueprint:
               step: 0.5
               unit_of_measurement: "°"
               mode: slider
+        feb_open_offset:
+          name: Minutos desde el alba para abrir / Opening minutes from sunrise
+          description: |
+            Solo se usa en modo «Minutos desde el alba/ocaso». Minutos respecto a la salida del sol. Positivo = después; negativo = antes; 0 = en el momento. Se ignora si el modo es «Igual que…»; entonces se usan los del mes copiado.
+
+            Only used in “Minutes from sunrise/sunset” mode. Minutes relative to sunrise. Positive = after; negative = before; 0 = at the event. Ignored if the mode is “Same as…”; the copied month's value is used instead.
+          default: 0
+          selector:
+            number:
+              min: -240
+              max: 240
+              step: 1
+              unit_of_measurement: min
+              mode: box
+        feb_close_offset:
+          name: Minutos desde el ocaso para cerrar / Closing minutes from sunset
+          description: |
+            Solo se usa en modo «Minutos desde el alba/ocaso». Minutos respecto a la puesta del sol. Positivo = después; negativo = antes; 0 = en el momento. Se ignora si el modo es «Igual que…»; entonces se usan los del mes copiado.
+
+            Only used in “Minutes from sunrise/sunset” mode. Minutes relative to sunset. Positive = after; negative = before; 0 = at the event. Ignored if the mode is “Same as…”; the copied month's value is used instead.
+          default: 0
+          selector:
+            number:
+              min: -240
+              max: 240
+              step: 1
+              unit_of_measurement: min
+              mode: box
     mar_section:
       name: Marzo / March
       icon: mdi:calendar-month
@@ -311,6 +373,8 @@ blueprint:
                   value: time
                 - label: Altura solar / Sun elevation
                   value: sun
+                - label: Minutos desde el alba/ocaso / Minutes from sunrise/sunset
+                  value: sun_event
                 - label: Desactivado / Disabled
                   value: "off"
                 - label: Igual que enero / Same as January
@@ -381,6 +445,34 @@ blueprint:
               step: 0.5
               unit_of_measurement: "°"
               mode: slider
+        mar_open_offset:
+          name: Minutos desde el alba para abrir / Opening minutes from sunrise
+          description: |
+            Solo se usa en modo «Minutos desde el alba/ocaso». Minutos respecto a la salida del sol. Positivo = después; negativo = antes; 0 = en el momento. Se ignora si el modo es «Igual que…»; entonces se usan los del mes copiado.
+
+            Only used in “Minutes from sunrise/sunset” mode. Minutes relative to sunrise. Positive = after; negative = before; 0 = at the event. Ignored if the mode is “Same as…”; the copied month's value is used instead.
+          default: 0
+          selector:
+            number:
+              min: -240
+              max: 240
+              step: 1
+              unit_of_measurement: min
+              mode: box
+        mar_close_offset:
+          name: Minutos desde el ocaso para cerrar / Closing minutes from sunset
+          description: |
+            Solo se usa en modo «Minutos desde el alba/ocaso». Minutos respecto a la puesta del sol. Positivo = después; negativo = antes; 0 = en el momento. Se ignora si el modo es «Igual que…»; entonces se usan los del mes copiado.
+
+            Only used in “Minutes from sunrise/sunset” mode. Minutes relative to sunset. Positive = after; negative = before; 0 = at the event. Ignored if the mode is “Same as…”; the copied month's value is used instead.
+          default: 0
+          selector:
+            number:
+              min: -240
+              max: 240
+              step: 1
+              unit_of_measurement: min
+              mode: box
     apr_section:
       name: Abril / April
       icon: mdi:calendar-month
@@ -397,6 +489,8 @@ blueprint:
                   value: time
                 - label: Altura solar / Sun elevation
                   value: sun
+                - label: Minutos desde el alba/ocaso / Minutes from sunrise/sunset
+                  value: sun_event
                 - label: Desactivado / Disabled
                   value: "off"
                 - label: Igual que enero / Same as January
@@ -467,6 +561,34 @@ blueprint:
               step: 0.5
               unit_of_measurement: "°"
               mode: slider
+        apr_open_offset:
+          name: Minutos desde el alba para abrir / Opening minutes from sunrise
+          description: |
+            Solo se usa en modo «Minutos desde el alba/ocaso». Minutos respecto a la salida del sol. Positivo = después; negativo = antes; 0 = en el momento. Se ignora si el modo es «Igual que…»; entonces se usan los del mes copiado.
+
+            Only used in “Minutes from sunrise/sunset” mode. Minutes relative to sunrise. Positive = after; negative = before; 0 = at the event. Ignored if the mode is “Same as…”; the copied month's value is used instead.
+          default: 0
+          selector:
+            number:
+              min: -240
+              max: 240
+              step: 1
+              unit_of_measurement: min
+              mode: box
+        apr_close_offset:
+          name: Minutos desde el ocaso para cerrar / Closing minutes from sunset
+          description: |
+            Solo se usa en modo «Minutos desde el alba/ocaso». Minutos respecto a la puesta del sol. Positivo = después; negativo = antes; 0 = en el momento. Se ignora si el modo es «Igual que…»; entonces se usan los del mes copiado.
+
+            Only used in “Minutes from sunrise/sunset” mode. Minutes relative to sunset. Positive = after; negative = before; 0 = at the event. Ignored if the mode is “Same as…”; the copied month's value is used instead.
+          default: 0
+          selector:
+            number:
+              min: -240
+              max: 240
+              step: 1
+              unit_of_measurement: min
+              mode: box
     may_section:
       name: Mayo / May
       icon: mdi:calendar-month
@@ -483,6 +605,8 @@ blueprint:
                   value: time
                 - label: Altura solar / Sun elevation
                   value: sun
+                - label: Minutos desde el alba/ocaso / Minutes from sunrise/sunset
+                  value: sun_event
                 - label: Desactivado / Disabled
                   value: "off"
                 - label: Igual que enero / Same as January
@@ -553,6 +677,34 @@ blueprint:
               step: 0.5
               unit_of_measurement: "°"
               mode: slider
+        may_open_offset:
+          name: Minutos desde el alba para abrir / Opening minutes from sunrise
+          description: |
+            Solo se usa en modo «Minutos desde el alba/ocaso». Minutos respecto a la salida del sol. Positivo = después; negativo = antes; 0 = en el momento. Se ignora si el modo es «Igual que…»; entonces se usan los del mes copiado.
+
+            Only used in “Minutes from sunrise/sunset” mode. Minutes relative to sunrise. Positive = after; negative = before; 0 = at the event. Ignored if the mode is “Same as…”; the copied month's value is used instead.
+          default: 0
+          selector:
+            number:
+              min: -240
+              max: 240
+              step: 1
+              unit_of_measurement: min
+              mode: box
+        may_close_offset:
+          name: Minutos desde el ocaso para cerrar / Closing minutes from sunset
+          description: |
+            Solo se usa en modo «Minutos desde el alba/ocaso». Minutos respecto a la puesta del sol. Positivo = después; negativo = antes; 0 = en el momento. Se ignora si el modo es «Igual que…»; entonces se usan los del mes copiado.
+
+            Only used in “Minutes from sunrise/sunset” mode. Minutes relative to sunset. Positive = after; negative = before; 0 = at the event. Ignored if the mode is “Same as…”; the copied month's value is used instead.
+          default: 0
+          selector:
+            number:
+              min: -240
+              max: 240
+              step: 1
+              unit_of_measurement: min
+              mode: box
     jun_section:
       name: Junio / June
       icon: mdi:calendar-month
@@ -569,6 +721,8 @@ blueprint:
                   value: time
                 - label: Altura solar / Sun elevation
                   value: sun
+                - label: Minutos desde el alba/ocaso / Minutes from sunrise/sunset
+                  value: sun_event
                 - label: Desactivado / Disabled
                   value: "off"
                 - label: Igual que enero / Same as January
@@ -639,6 +793,34 @@ blueprint:
               step: 0.5
               unit_of_measurement: "°"
               mode: slider
+        jun_open_offset:
+          name: Minutos desde el alba para abrir / Opening minutes from sunrise
+          description: |
+            Solo se usa en modo «Minutos desde el alba/ocaso». Minutos respecto a la salida del sol. Positivo = después; negativo = antes; 0 = en el momento. Se ignora si el modo es «Igual que…»; entonces se usan los del mes copiado.
+
+            Only used in “Minutes from sunrise/sunset” mode. Minutes relative to sunrise. Positive = after; negative = before; 0 = at the event. Ignored if the mode is “Same as…”; the copied month's value is used instead.
+          default: 0
+          selector:
+            number:
+              min: -240
+              max: 240
+              step: 1
+              unit_of_measurement: min
+              mode: box
+        jun_close_offset:
+          name: Minutos desde el ocaso para cerrar / Closing minutes from sunset
+          description: |
+            Solo se usa en modo «Minutos desde el alba/ocaso». Minutos respecto a la puesta del sol. Positivo = después; negativo = antes; 0 = en el momento. Se ignora si el modo es «Igual que…»; entonces se usan los del mes copiado.
+
+            Only used in “Minutes from sunrise/sunset” mode. Minutes relative to sunset. Positive = after; negative = before; 0 = at the event. Ignored if the mode is “Same as…”; the copied month's value is used instead.
+          default: 0
+          selector:
+            number:
+              min: -240
+              max: 240
+              step: 1
+              unit_of_measurement: min
+              mode: box
     jul_section:
       name: Julio / July
       icon: mdi:calendar-month
@@ -655,6 +837,8 @@ blueprint:
                   value: time
                 - label: Altura solar / Sun elevation
                   value: sun
+                - label: Minutos desde el alba/ocaso / Minutes from sunrise/sunset
+                  value: sun_event
                 - label: Desactivado / Disabled
                   value: "off"
                 - label: Igual que enero / Same as January
@@ -725,6 +909,34 @@ blueprint:
               step: 0.5
               unit_of_measurement: "°"
               mode: slider
+        jul_open_offset:
+          name: Minutos desde el alba para abrir / Opening minutes from sunrise
+          description: |
+            Solo se usa en modo «Minutos desde el alba/ocaso». Minutos respecto a la salida del sol. Positivo = después; negativo = antes; 0 = en el momento. Se ignora si el modo es «Igual que…»; entonces se usan los del mes copiado.
+
+            Only used in “Minutes from sunrise/sunset” mode. Minutes relative to sunrise. Positive = after; negative = before; 0 = at the event. Ignored if the mode is “Same as…”; the copied month's value is used instead.
+          default: 0
+          selector:
+            number:
+              min: -240
+              max: 240
+              step: 1
+              unit_of_measurement: min
+              mode: box
+        jul_close_offset:
+          name: Minutos desde el ocaso para cerrar / Closing minutes from sunset
+          description: |
+            Solo se usa en modo «Minutos desde el alba/ocaso». Minutos respecto a la puesta del sol. Positivo = después; negativo = antes; 0 = en el momento. Se ignora si el modo es «Igual que…»; entonces se usan los del mes copiado.
+
+            Only used in “Minutes from sunrise/sunset” mode. Minutes relative to sunset. Positive = after; negative = before; 0 = at the event. Ignored if the mode is “Same as…”; the copied month's value is used instead.
+          default: 0
+          selector:
+            number:
+              min: -240
+              max: 240
+              step: 1
+              unit_of_measurement: min
+              mode: box
     aug_section:
       name: Agosto / August
       icon: mdi:calendar-month
@@ -741,6 +953,8 @@ blueprint:
                   value: time
                 - label: Altura solar / Sun elevation
                   value: sun
+                - label: Minutos desde el alba/ocaso / Minutes from sunrise/sunset
+                  value: sun_event
                 - label: Desactivado / Disabled
                   value: "off"
                 - label: Igual que enero / Same as January
@@ -811,6 +1025,34 @@ blueprint:
               step: 0.5
               unit_of_measurement: "°"
               mode: slider
+        aug_open_offset:
+          name: Minutos desde el alba para abrir / Opening minutes from sunrise
+          description: |
+            Solo se usa en modo «Minutos desde el alba/ocaso». Minutos respecto a la salida del sol. Positivo = después; negativo = antes; 0 = en el momento. Se ignora si el modo es «Igual que…»; entonces se usan los del mes copiado.
+
+            Only used in “Minutes from sunrise/sunset” mode. Minutes relative to sunrise. Positive = after; negative = before; 0 = at the event. Ignored if the mode is “Same as…”; the copied month's value is used instead.
+          default: 0
+          selector:
+            number:
+              min: -240
+              max: 240
+              step: 1
+              unit_of_measurement: min
+              mode: box
+        aug_close_offset:
+          name: Minutos desde el ocaso para cerrar / Closing minutes from sunset
+          description: |
+            Solo se usa en modo «Minutos desde el alba/ocaso». Minutos respecto a la puesta del sol. Positivo = después; negativo = antes; 0 = en el momento. Se ignora si el modo es «Igual que…»; entonces se usan los del mes copiado.
+
+            Only used in “Minutes from sunrise/sunset” mode. Minutes relative to sunset. Positive = after; negative = before; 0 = at the event. Ignored if the mode is “Same as…”; the copied month's value is used instead.
+          default: 0
+          selector:
+            number:
+              min: -240
+              max: 240
+              step: 1
+              unit_of_measurement: min
+              mode: box
     sep_section:
       name: Septiembre / September
       icon: mdi:calendar-month
@@ -827,6 +1069,8 @@ blueprint:
                   value: time
                 - label: Altura solar / Sun elevation
                   value: sun
+                - label: Minutos desde el alba/ocaso / Minutes from sunrise/sunset
+                  value: sun_event
                 - label: Desactivado / Disabled
                   value: "off"
                 - label: Igual que enero / Same as January
@@ -897,6 +1141,34 @@ blueprint:
               step: 0.5
               unit_of_measurement: "°"
               mode: slider
+        sep_open_offset:
+          name: Minutos desde el alba para abrir / Opening minutes from sunrise
+          description: |
+            Solo se usa en modo «Minutos desde el alba/ocaso». Minutos respecto a la salida del sol. Positivo = después; negativo = antes; 0 = en el momento. Se ignora si el modo es «Igual que…»; entonces se usan los del mes copiado.
+
+            Only used in “Minutes from sunrise/sunset” mode. Minutes relative to sunrise. Positive = after; negative = before; 0 = at the event. Ignored if the mode is “Same as…”; the copied month's value is used instead.
+          default: 0
+          selector:
+            number:
+              min: -240
+              max: 240
+              step: 1
+              unit_of_measurement: min
+              mode: box
+        sep_close_offset:
+          name: Minutos desde el ocaso para cerrar / Closing minutes from sunset
+          description: |
+            Solo se usa en modo «Minutos desde el alba/ocaso». Minutos respecto a la puesta del sol. Positivo = después; negativo = antes; 0 = en el momento. Se ignora si el modo es «Igual que…»; entonces se usan los del mes copiado.
+
+            Only used in “Minutes from sunrise/sunset” mode. Minutes relative to sunset. Positive = after; negative = before; 0 = at the event. Ignored if the mode is “Same as…”; the copied month's value is used instead.
+          default: 0
+          selector:
+            number:
+              min: -240
+              max: 240
+              step: 1
+              unit_of_measurement: min
+              mode: box
     oct_section:
       name: Octubre / October
       icon: mdi:calendar-month
@@ -913,6 +1185,8 @@ blueprint:
                   value: time
                 - label: Altura solar / Sun elevation
                   value: sun
+                - label: Minutos desde el alba/ocaso / Minutes from sunrise/sunset
+                  value: sun_event
                 - label: Desactivado / Disabled
                   value: "off"
                 - label: Igual que enero / Same as January
@@ -983,6 +1257,34 @@ blueprint:
               step: 0.5
               unit_of_measurement: "°"
               mode: slider
+        oct_open_offset:
+          name: Minutos desde el alba para abrir / Opening minutes from sunrise
+          description: |
+            Solo se usa en modo «Minutos desde el alba/ocaso». Minutos respecto a la salida del sol. Positivo = después; negativo = antes; 0 = en el momento. Se ignora si el modo es «Igual que…»; entonces se usan los del mes copiado.
+
+            Only used in “Minutes from sunrise/sunset” mode. Minutes relative to sunrise. Positive = after; negative = before; 0 = at the event. Ignored if the mode is “Same as…”; the copied month's value is used instead.
+          default: 0
+          selector:
+            number:
+              min: -240
+              max: 240
+              step: 1
+              unit_of_measurement: min
+              mode: box
+        oct_close_offset:
+          name: Minutos desde el ocaso para cerrar / Closing minutes from sunset
+          description: |
+            Solo se usa en modo «Minutos desde el alba/ocaso». Minutos respecto a la puesta del sol. Positivo = después; negativo = antes; 0 = en el momento. Se ignora si el modo es «Igual que…»; entonces se usan los del mes copiado.
+
+            Only used in “Minutes from sunrise/sunset” mode. Minutes relative to sunset. Positive = after; negative = before; 0 = at the event. Ignored if the mode is “Same as…”; the copied month's value is used instead.
+          default: 0
+          selector:
+            number:
+              min: -240
+              max: 240
+              step: 1
+              unit_of_measurement: min
+              mode: box
     nov_section:
       name: Noviembre / November
       icon: mdi:calendar-month
@@ -999,6 +1301,8 @@ blueprint:
                   value: time
                 - label: Altura solar / Sun elevation
                   value: sun
+                - label: Minutos desde el alba/ocaso / Minutes from sunrise/sunset
+                  value: sun_event
                 - label: Desactivado / Disabled
                   value: "off"
                 - label: Igual que enero / Same as January
@@ -1069,6 +1373,34 @@ blueprint:
               step: 0.5
               unit_of_measurement: "°"
               mode: slider
+        nov_open_offset:
+          name: Minutos desde el alba para abrir / Opening minutes from sunrise
+          description: |
+            Solo se usa en modo «Minutos desde el alba/ocaso». Minutos respecto a la salida del sol. Positivo = después; negativo = antes; 0 = en el momento. Se ignora si el modo es «Igual que…»; entonces se usan los del mes copiado.
+
+            Only used in “Minutes from sunrise/sunset” mode. Minutes relative to sunrise. Positive = after; negative = before; 0 = at the event. Ignored if the mode is “Same as…”; the copied month's value is used instead.
+          default: 0
+          selector:
+            number:
+              min: -240
+              max: 240
+              step: 1
+              unit_of_measurement: min
+              mode: box
+        nov_close_offset:
+          name: Minutos desde el ocaso para cerrar / Closing minutes from sunset
+          description: |
+            Solo se usa en modo «Minutos desde el alba/ocaso». Minutos respecto a la puesta del sol. Positivo = después; negativo = antes; 0 = en el momento. Se ignora si el modo es «Igual que…»; entonces se usan los del mes copiado.
+
+            Only used in “Minutes from sunrise/sunset” mode. Minutes relative to sunset. Positive = after; negative = before; 0 = at the event. Ignored if the mode is “Same as…”; the copied month's value is used instead.
+          default: 0
+          selector:
+            number:
+              min: -240
+              max: 240
+              step: 1
+              unit_of_measurement: min
+              mode: box
     dec_section:
       name: Diciembre / December
       icon: mdi:calendar-month
@@ -1085,6 +1417,8 @@ blueprint:
                   value: time
                 - label: Altura solar / Sun elevation
                   value: sun
+                - label: Minutos desde el alba/ocaso / Minutes from sunrise/sunset
+                  value: sun_event
                 - label: Desactivado / Disabled
                   value: "off"
                 - label: Igual que enero / Same as January
@@ -1155,6 +1489,34 @@ blueprint:
               step: 0.5
               unit_of_measurement: "°"
               mode: slider
+        dec_open_offset:
+          name: Minutos desde el alba para abrir / Opening minutes from sunrise
+          description: |
+            Solo se usa en modo «Minutos desde el alba/ocaso». Minutos respecto a la salida del sol. Positivo = después; negativo = antes; 0 = en el momento. Se ignora si el modo es «Igual que…»; entonces se usan los del mes copiado.
+
+            Only used in “Minutes from sunrise/sunset” mode. Minutes relative to sunrise. Positive = after; negative = before; 0 = at the event. Ignored if the mode is “Same as…”; the copied month's value is used instead.
+          default: 0
+          selector:
+            number:
+              min: -240
+              max: 240
+              step: 1
+              unit_of_measurement: min
+              mode: box
+        dec_close_offset:
+          name: Minutos desde el ocaso para cerrar / Closing minutes from sunset
+          description: |
+            Solo se usa en modo «Minutos desde el alba/ocaso». Minutos respecto a la puesta del sol. Positivo = después; negativo = antes; 0 = en el momento. Se ignora si el modo es «Igual que…»; entonces se usan los del mes copiado.
+
+            Only used in “Minutes from sunrise/sunset” mode. Minutes relative to sunset. Positive = after; negative = before; 0 = at the event. Ignored if the mode is “Same as…”; the copied month's value is used instead.
+          default: 0
+          selector:
+            number:
+              min: -240
+              max: 240
+              step: 1
+              unit_of_measurement: min
+              mode: box
 
 # parallel: a postponed close waits until midnight without blocking
 # other runs.
@@ -1169,61 +1531,85 @@ trigger_variables:
       close_time: !input jan_close_time
       open_elevation: !input jan_open_elevation
       close_elevation: !input jan_close_elevation
+      open_offset: !input jan_open_offset
+      close_offset: !input jan_close_offset
     - mode: !input feb_mode
       open_time: !input feb_open_time
       close_time: !input feb_close_time
       open_elevation: !input feb_open_elevation
       close_elevation: !input feb_close_elevation
+      open_offset: !input feb_open_offset
+      close_offset: !input feb_close_offset
     - mode: !input mar_mode
       open_time: !input mar_open_time
       close_time: !input mar_close_time
       open_elevation: !input mar_open_elevation
       close_elevation: !input mar_close_elevation
+      open_offset: !input mar_open_offset
+      close_offset: !input mar_close_offset
     - mode: !input apr_mode
       open_time: !input apr_open_time
       close_time: !input apr_close_time
       open_elevation: !input apr_open_elevation
       close_elevation: !input apr_close_elevation
+      open_offset: !input apr_open_offset
+      close_offset: !input apr_close_offset
     - mode: !input may_mode
       open_time: !input may_open_time
       close_time: !input may_close_time
       open_elevation: !input may_open_elevation
       close_elevation: !input may_close_elevation
+      open_offset: !input may_open_offset
+      close_offset: !input may_close_offset
     - mode: !input jun_mode
       open_time: !input jun_open_time
       close_time: !input jun_close_time
       open_elevation: !input jun_open_elevation
       close_elevation: !input jun_close_elevation
+      open_offset: !input jun_open_offset
+      close_offset: !input jun_close_offset
     - mode: !input jul_mode
       open_time: !input jul_open_time
       close_time: !input jul_close_time
       open_elevation: !input jul_open_elevation
       close_elevation: !input jul_close_elevation
+      open_offset: !input jul_open_offset
+      close_offset: !input jul_close_offset
     - mode: !input aug_mode
       open_time: !input aug_open_time
       close_time: !input aug_close_time
       open_elevation: !input aug_open_elevation
       close_elevation: !input aug_close_elevation
+      open_offset: !input aug_open_offset
+      close_offset: !input aug_close_offset
     - mode: !input sep_mode
       open_time: !input sep_open_time
       close_time: !input sep_close_time
       open_elevation: !input sep_open_elevation
       close_elevation: !input sep_close_elevation
+      open_offset: !input sep_open_offset
+      close_offset: !input sep_close_offset
     - mode: !input oct_mode
       open_time: !input oct_open_time
       close_time: !input oct_close_time
       open_elevation: !input oct_open_elevation
       close_elevation: !input oct_close_elevation
+      open_offset: !input oct_open_offset
+      close_offset: !input oct_close_offset
     - mode: !input nov_mode
       open_time: !input nov_open_time
       close_time: !input nov_close_time
       open_elevation: !input nov_open_elevation
       close_elevation: !input nov_close_elevation
+      open_offset: !input nov_open_offset
+      close_offset: !input nov_close_offset
     - mode: !input dec_mode
       open_time: !input dec_open_time
       close_time: !input dec_close_time
       open_elevation: !input dec_open_elevation
       close_elevation: !input dec_close_elevation
+      open_offset: !input dec_open_offset
+      close_offset: !input dec_close_offset
 
 triggers:
   # Fixed schedule mode: these templates are re-evaluated every minute because they use now().
@@ -1261,6 +1647,32 @@ triggers:
       {{ m.mode == 'sun'
          and state_attr('sun.sun', 'rising') == false
          and state_attr('sun.sun', 'elevation') | float(90) <= m.close_elevation | float(0) }}
+
+  # Sunrise/sunset mode: sun.sun only exposes the NEXT event. For offsets >= 0
+  # the event has already happened, so it is taken as the next one minus 24 h
+  # (a minute or two of difference). The 10 minute window only avoids misses.
+  - trigger: template
+    id: open
+    value_template: >
+      {% set ns = namespace(i=now().month - 1) %}
+      {% for _ in range(12) if months[ns.i].mode is string and months[ns.i].mode.startswith('m') %}{% set ns.i = months[ns.i].mode[1:] | int(1) - 1 %}{% endfor %}
+      {% set m = months[ns.i] %}
+      {% set upcoming = as_timestamp(state_attr('sun.sun', 'next_rising'), 0) %}
+      {% set offset = m.open_offset | float(0) * 60 %}
+      {% set target = upcoming + offset - (86400 if offset >= 0 else 0) %}
+      {% set t = as_timestamp(now()) %}
+      {{ m.mode == 'sun_event' and upcoming > 0 and target <= t and t < target + 600 }}
+  - trigger: template
+    id: close
+    value_template: >
+      {% set ns = namespace(i=now().month - 1) %}
+      {% for _ in range(12) if months[ns.i].mode is string and months[ns.i].mode.startswith('m') %}{% set ns.i = months[ns.i].mode[1:] | int(1) - 1 %}{% endfor %}
+      {% set m = months[ns.i] %}
+      {% set upcoming = as_timestamp(state_attr('sun.sun', 'next_setting'), 0) %}
+      {% set offset = m.close_offset | float(0) * 60 %}
+      {% set target = upcoming + offset - (86400 if offset >= 0 else 0) %}
+      {% set t = as_timestamp(now()) %}
+      {{ m.mode == 'sun_event' and upcoming > 0 and target <= t and t < target + 600 }}
 
 variables:
   enable_entity: !input enable_entity
