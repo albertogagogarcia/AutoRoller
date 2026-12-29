@@ -9,8 +9,8 @@ Home Assistant blueprint to automatically open and close your home's blinds/roll
 ## Features
 
 - **Mode per month**: fixed schedule, sun elevation, minutes from sunrise/sunset or disabled, set month by month.
-- **Copy a month's schedule**: pick “Same as <month>” as the mode of any other month and it will use the same mode, opening percentage, times, elevations and minutes. If you change the source month, every month copying it changes too.
-- **Opening percentage per month**: how far the covers open, from 1 to 100% (100% = fully open). Values below 100% require covers that support positioning.
+- **Copy a month's schedule**: pick “Same as <month>” as the mode of any other month and it will use the same mode, percentages, times, elevations and minutes. If you change the source month, every month copying it changes too.
+- **Opening and closing percentage per month**: how far the covers open (100% = fully open) and how far they close (100% = fully closed; 70% = stays 30% open). Values below 100% require covers that support positioning.
 - **Fixed schedule**: opening and closing time for each month.
 - **Sun elevation**: opens when the rising sun goes above the opening elevation and closes when the setting sun drops below the closing elevation (in degrees; 0° = horizon).
 - **Minutes from sunrise/sunset**: opens the given minutes after sunrise and closes the given minutes after sunset. Negative values act before the event (e.g. `-30` = half an hour before). Accurate to within a minute or two.

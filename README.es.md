@@ -9,8 +9,8 @@ Blueprint de Home Assistant para abrir y cerrar las persianas y/o los estores de
 ## Funciones
 
 - **Modo por mes**: horario fijo, altura solar, minutos desde el alba/ocaso o desactivado, configurable mes a mes.
-- **Copiar la programación de un mes**: elige «Igual que <mes>» en el modo de cualquier otro mes y usará el mismo modo, porcentaje de apertura, horas, elevaciones y minutos. Si cambias el mes de origen, cambian todos los que lo copian.
-- **Porcentaje de apertura por mes**: hasta dónde se abren las persianas, del 1 al 100 % (100 % = abiertas del todo). Los valores inferiores al 100 % requieren persianas que admitan posición.
+- **Copiar la programación de un mes**: elige «Igual que <mes>» en el modo de cualquier otro mes y usará el mismo modo, porcentajes, horas, elevaciones y minutos. Si cambias el mes de origen, cambian todos los que lo copian.
+- **Porcentaje de apertura y de cierre por mes**: hasta dónde se abren las persianas (100 % = abiertas del todo) y hasta dónde se cierran (100 % = cerradas del todo; 70 % = quedan abiertas un 30 %). Los valores inferiores al 100 % requieren persianas que admitan posición.
 - **Horario fijo**: hora de apertura y de cierre para cada mes.
 - **Altura solar**: abre cuando el sol, subiendo, supera la elevación de apertura y cierra cuando, bajando, cae por debajo de la de cierre (en grados; 0° = horizonte).
 - **Minutos desde el alba/ocaso**: abre los minutos indicados después de la salida del sol y cierra los minutos indicados después de la puesta. Con valores negativos actúa antes del evento (p. ej. `-30` = media hora antes). Precisión de uno o dos minutos.

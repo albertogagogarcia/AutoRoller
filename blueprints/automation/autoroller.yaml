@@ -11,9 +11,9 @@ blueprint:
     - **Altura solar**: abre cuando el sol, subiendo, supera la elevación de apertura y cierra cuando, bajando, cae por debajo de la elevación de cierre (en grados; 0° = horizonte, valores negativos = sol bajo el horizonte).
     - **Minutos desde el alba/ocaso**: abre los minutos indicados después de la salida del sol y cierra los minutos indicados después de la puesta. Con valores negativos, actúa antes del evento.
     - **Desactivado**: la automatización no hace nada ese mes.
-    - **Igual que otro mes**: usa el modo, el porcentaje de apertura, las horas, las elevaciones y los minutos de ese mes. Así puedes configurar un mes y copiar su programación al resto.
+    - **Igual que otro mes**: usa el modo, los porcentajes de apertura y cierre, las horas, las elevaciones y los minutos de ese mes. Así puedes configurar un mes y copiar su programación al resto.
 
-    En cada mes puedes elegir también el **porcentaje de apertura** (100 % = abierta del todo).
+    En cada mes puedes elegir también el **porcentaje de apertura** (100 % = abierta del todo) y el **porcentaje de cierre** (100 % = cerrada del todo).
 
     Requiere la entidad `sun.sun` (integración Sol, activa por defecto).
 
@@ -29,9 +29,9 @@ blueprint:
     - **Sun elevation**: opens when the rising sun goes above the opening elevation and closes when the setting sun drops below the closing elevation (in degrees; 0° = horizon, negative values = sun below the horizon).
     - **Minutes from sunrise/sunset**: opens the given minutes after sunrise and closes the given minutes after sunset. Negative values act before the event.
     - **Disabled**: the automation does nothing that month.
-    - **Same as another month**: uses that month's mode, opening percentage, times, elevations and minutes. This way you can configure one month and copy its schedule to the others.
+    - **Same as another month**: uses that month's mode, opening and closing percentages, times, elevations and minutes. This way you can configure one month and copy its schedule to the others.
 
-    You can also choose the **opening percentage** for each month (100% = fully open).
+    You can also choose the **opening percentage** (100% = fully open) and the **closing percentage** (100% = fully closed) for each month.
 
     Requires the `sun.sun` entity (Sun integration, enabled by default).
   domain: automation
@@ -185,6 +185,20 @@ blueprint:
               step: 1
               unit_of_measurement: "%"
               mode: slider
+        jan_close_percentage:
+          name: Porcentaje de cierre / Closing percentage
+          description: |
+            Hasta dónde se cierra la persiana, en cualquier modo. 100 % = cerrada del todo; 70 % = queda abierta un 30 %. Un valor menor de 100 requiere persianas que admitan posición. Se ignora si el modo es «Igual que…»; entonces se usa el del mes copiado.
+
+            How far the cover closes, in any mode. 100% = fully closed; 70% = stays 30% open. A value below 100 requires covers that support positioning. Ignored if the mode is “Same as…”; the copied month's value is used instead.
+          default: 100
+          selector:
+            number:
+              min: 1
+              max: 100
+              step: 1
+              unit_of_measurement: "%"
+              mode: slider
         jan_open_time:
           name: Hora de apertura / Opening time
           description: |
@@ -307,6 +321,20 @@ blueprint:
             Hasta dónde se abre la persiana, en cualquier modo. 100 % = abierta del todo. Un valor menor requiere persianas que admitan posición. Se ignora si el modo es «Igual que…»; entonces se usa el del mes copiado.
 
             How far the cover opens, in any mode. 100% = fully open. A lower value requires covers that support positioning. Ignored if the mode is “Same as…”; the copied month's value is used instead.
+          default: 100
+          selector:
+            number:
+              min: 1
+              max: 100
+              step: 1
+              unit_of_measurement: "%"
+              mode: slider
+        feb_close_percentage:
+          name: Porcentaje de cierre / Closing percentage
+          description: |
+            Hasta dónde se cierra la persiana, en cualquier modo. 100 % = cerrada del todo; 70 % = queda abierta un 30 %. Un valor menor de 100 requiere persianas que admitan posición. Se ignora si el modo es «Igual que…»; entonces se usa el del mes copiado.
+
+            How far the cover closes, in any mode. 100% = fully closed; 70% = stays 30% open. A value below 100 requires covers that support positioning. Ignored if the mode is “Same as…”; the copied month's value is used instead.
           default: 100
           selector:
             number:
@@ -445,6 +473,20 @@ blueprint:
               step: 1
               unit_of_measurement: "%"
               mode: slider
+        mar_close_percentage:
+          name: Porcentaje de cierre / Closing percentage
+          description: |
+            Hasta dónde se cierra la persiana, en cualquier modo. 100 % = cerrada del todo; 70 % = queda abierta un 30 %. Un valor menor de 100 requiere persianas que admitan posición. Se ignora si el modo es «Igual que…»; entonces se usa el del mes copiado.
+
+            How far the cover closes, in any mode. 100% = fully closed; 70% = stays 30% open. A value below 100 requires covers that support positioning. Ignored if the mode is “Same as…”; the copied month's value is used instead.
+          default: 100
+          selector:
+            number:
+              min: 1
+              max: 100
+              step: 1
+              unit_of_measurement: "%"
+              mode: slider
         mar_open_time:
           name: Hora de apertura / Opening time
           description: |
@@ -567,6 +609,20 @@ blueprint:
             Hasta dónde se abre la persiana, en cualquier modo. 100 % = abierta del todo. Un valor menor requiere persianas que admitan posición. Se ignora si el modo es «Igual que…»; entonces se usa el del mes copiado.
 
             How far the cover opens, in any mode. 100% = fully open. A lower value requires covers that support positioning. Ignored if the mode is “Same as…”; the copied month's value is used instead.
+          default: 100
+          selector:
+            number:
+              min: 1
+              max: 100
+              step: 1
+              unit_of_measurement: "%"
+              mode: slider
+        apr_close_percentage:
+          name: Porcentaje de cierre / Closing percentage
+          description: |
+            Hasta dónde se cierra la persiana, en cualquier modo. 100 % = cerrada del todo; 70 % = queda abierta un 30 %. Un valor menor de 100 requiere persianas que admitan posición. Se ignora si el modo es «Igual que…»; entonces se usa el del mes copiado.
+
+            How far the cover closes, in any mode. 100% = fully closed; 70% = stays 30% open. A value below 100 requires covers that support positioning. Ignored if the mode is “Same as…”; the copied month's value is used instead.
           default: 100
           selector:
             number:
@@ -705,6 +761,20 @@ blueprint:
               step: 1
               unit_of_measurement: "%"
               mode: slider
+        may_close_percentage:
+          name: Porcentaje de cierre / Closing percentage
+          description: |
+            Hasta dónde se cierra la persiana, en cualquier modo. 100 % = cerrada del todo; 70 % = queda abierta un 30 %. Un valor menor de 100 requiere persianas que admitan posición. Se ignora si el modo es «Igual que…»; entonces se usa el del mes copiado.
+
+            How far the cover closes, in any mode. 100% = fully closed; 70% = stays 30% open. A value below 100 requires covers that support positioning. Ignored if the mode is “Same as…”; the copied month's value is used instead.
+          default: 100
+          selector:
+            number:
+              min: 1
+              max: 100
+              step: 1
+              unit_of_measurement: "%"
+              mode: slider
         may_open_time:
           name: Hora de apertura / Opening time
           description: |
@@ -827,6 +897,20 @@ blueprint:
             Hasta dónde se abre la persiana, en cualquier modo. 100 % = abierta del todo. Un valor menor requiere persianas que admitan posición. Se ignora si el modo es «Igual que…»; entonces se usa el del mes copiado.
 
             How far the cover opens, in any mode. 100% = fully open. A lower value requires covers that support positioning. Ignored if the mode is “Same as…”; the copied month's value is used instead.
+          default: 100
+          selector:
+            number:
+              min: 1
+              max: 100
+              step: 1
+              unit_of_measurement: "%"
+              mode: slider
+        jun_close_percentage:
+          name: Porcentaje de cierre / Closing percentage
+          description: |
+            Hasta dónde se cierra la persiana, en cualquier modo. 100 % = cerrada del todo; 70 % = queda abierta un 30 %. Un valor menor de 100 requiere persianas que admitan posición. Se ignora si el modo es «Igual que…»; entonces se usa el del mes copiado.
+
+            How far the cover closes, in any mode. 100% = fully closed; 70% = stays 30% open. A value below 100 requires covers that support positioning. Ignored if the mode is “Same as…”; the copied month's value is used instead.
           default: 100
           selector:
             number:
@@ -965,6 +1049,20 @@ blueprint:
               step: 1
               unit_of_measurement: "%"
               mode: slider
+        jul_close_percentage:
+          name: Porcentaje de cierre / Closing percentage
+          description: |
+            Hasta dónde se cierra la persiana, en cualquier modo. 100 % = cerrada del todo; 70 % = queda abierta un 30 %. Un valor menor de 100 requiere persianas que admitan posición. Se ignora si el modo es «Igual que…»; entonces se usa el del mes copiado.
+
+            How far the cover closes, in any mode. 100% = fully closed; 70% = stays 30% open. A value below 100 requires covers that support positioning. Ignored if the mode is “Same as…”; the copied month's value is used instead.
+          default: 100
+          selector:
+            number:
+              min: 1
+              max: 100
+              step: 1
+              unit_of_measurement: "%"
+              mode: slider
         jul_open_time:
           name: Hora de apertura / Opening time
           description: |
@@ -1087,6 +1185,20 @@ blueprint:
             Hasta dónde se abre la persiana, en cualquier modo. 100 % = abierta del todo. Un valor menor requiere persianas que admitan posición. Se ignora si el modo es «Igual que…»; entonces se usa el del mes copiado.
 
             How far the cover opens, in any mode. 100% = fully open. A lower value requires covers that support positioning. Ignored if the mode is “Same as…”; the copied month's value is used instead.
+          default: 100
+          selector:
+            number:
+              min: 1
+              max: 100
+              step: 1
+              unit_of_measurement: "%"
+              mode: slider
+        aug_close_percentage:
+          name: Porcentaje de cierre / Closing percentage
+          description: |
+            Hasta dónde se cierra la persiana, en cualquier modo. 100 % = cerrada del todo; 70 % = queda abierta un 30 %. Un valor menor de 100 requiere persianas que admitan posición. Se ignora si el modo es «Igual que…»; entonces se usa el del mes copiado.
+
+            How far the cover closes, in any mode. 100% = fully closed; 70% = stays 30% open. A value below 100 requires covers that support positioning. Ignored if the mode is “Same as…”; the copied month's value is used instead.
           default: 100
           selector:
             number:
@@ -1225,6 +1337,20 @@ blueprint:
               step: 1
               unit_of_measurement: "%"
               mode: slider
+        sep_close_percentage:
+          name: Porcentaje de cierre / Closing percentage
+          description: |
+            Hasta dónde se cierra la persiana, en cualquier modo. 100 % = cerrada del todo; 70 % = queda abierta un 30 %. Un valor menor de 100 requiere persianas que admitan posición. Se ignora si el modo es «Igual que…»; entonces se usa el del mes copiado.
+
+            How far the cover closes, in any mode. 100% = fully closed; 70% = stays 30% open. A value below 100 requires covers that support positioning. Ignored if the mode is “Same as…”; the copied month's value is used instead.
+          default: 100
+          selector:
+            number:
+              min: 1
+              max: 100
+              step: 1
+              unit_of_measurement: "%"
+              mode: slider
         sep_open_time:
           name: Hora de apertura / Opening time
           description: |
@@ -1347,6 +1473,20 @@ blueprint:
             Hasta dónde se abre la persiana, en cualquier modo. 100 % = abierta del todo. Un valor menor requiere persianas que admitan posición. Se ignora si el modo es «Igual que…»; entonces se usa el del mes copiado.
 
             How far the cover opens, in any mode. 100% = fully open. A lower value requires covers that support positioning. Ignored if the mode is “Same as…”; the copied month's value is used instead.
+          default: 100
+          selector:
+            number:
+              min: 1
+              max: 100
+              step: 1
+              unit_of_measurement: "%"
+              mode: slider
+        oct_close_percentage:
+          name: Porcentaje de cierre / Closing percentage
+          description: |
+            Hasta dónde se cierra la persiana, en cualquier modo. 100 % = cerrada del todo; 70 % = queda abierta un 30 %. Un valor menor de 100 requiere persianas que admitan posición. Se ignora si el modo es «Igual que…»; entonces se usa el del mes copiado.
+
+            How far the cover closes, in any mode. 100% = fully closed; 70% = stays 30% open. A value below 100 requires covers that support positioning. Ignored if the mode is “Same as…”; the copied month's value is used instead.
           default: 100
           selector:
             number:
@@ -1485,6 +1625,20 @@ blueprint:
               step: 1
               unit_of_measurement: "%"
               mode: slider
+        nov_close_percentage:
+          name: Porcentaje de cierre / Closing percentage
+          description: |
+            Hasta dónde se cierra la persiana, en cualquier modo. 100 % = cerrada del todo; 70 % = queda abierta un 30 %. Un valor menor de 100 requiere persianas que admitan posición. Se ignora si el modo es «Igual que…»; entonces se usa el del mes copiado.
+
+            How far the cover closes, in any mode. 100% = fully closed; 70% = stays 30% open. A value below 100 requires covers that support positioning. Ignored if the mode is “Same as…”; the copied month's value is used instead.
+          default: 100
+          selector:
+            number:
+              min: 1
+              max: 100
+              step: 1
+              unit_of_measurement: "%"
+              mode: slider
         nov_open_time:
           name: Hora de apertura / Opening time
           description: |
@@ -1615,6 +1769,20 @@ blueprint:
               step: 1
               unit_of_measurement: "%"
               mode: slider
+        dec_close_percentage:
+          name: Porcentaje de cierre / Closing percentage
+          description: |
+            Hasta dónde se cierra la persiana, en cualquier modo. 100 % = cerrada del todo; 70 % = queda abierta un 30 %. Un valor menor de 100 requiere persianas que admitan posición. Se ignora si el modo es «Igual que…»; entonces se usa el del mes copiado.
+
+            How far the cover closes, in any mode. 100% = fully closed; 70% = stays 30% open. A value below 100 requires covers that support positioning. Ignored if the mode is “Same as…”; the copied month's value is used instead.
+          default: 100
+          selector:
+            number:
+              min: 1
+              max: 100
+              step: 1
+              unit_of_measurement: "%"
+              mode: slider
         dec_open_time:
           name: Hora de apertura / Opening time
           description: |
@@ -1700,6 +1868,7 @@ trigger_variables:
   months:
     - mode: !input jan_mode
       open_position: !input jan_open_position
+      close_percentage: !input jan_close_percentage
       open_time: !input jan_open_time
       close_time: !input jan_close_time
       open_elevation: !input jan_open_elevation
@@ -1708,6 +1877,7 @@ trigger_variables:
       close_offset: !input jan_close_offset
     - mode: !input feb_mode
       open_position: !input feb_open_position
+      close_percentage: !input feb_close_percentage
       open_time: !input feb_open_time
       close_time: !input feb_close_time
       open_elevation: !input feb_open_elevation
@@ -1716,6 +1886,7 @@ trigger_variables:
       close_offset: !input feb_close_offset
     - mode: !input mar_mode
       open_position: !input mar_open_position
+      close_percentage: !input mar_close_percentage
       open_time: !input mar_open_time
       close_time: !input mar_close_time
       open_elevation: !input mar_open_elevation
@@ -1724,6 +1895,7 @@ trigger_variables:
       close_offset: !input mar_close_offset
     - mode: !input apr_mode
       open_position: !input apr_open_position
+      close_percentage: !input apr_close_percentage
       open_time: !input apr_open_time
       close_time: !input apr_close_time
       open_elevation: !input apr_open_elevation
@@ -1732,6 +1904,7 @@ trigger_variables:
       close_offset: !input apr_close_offset
     - mode: !input may_mode
       open_position: !input may_open_position
+      close_percentage: !input may_close_percentage
       open_time: !input may_open_time
       close_time: !input may_close_time
       open_elevation: !input may_open_elevation
@@ -1740,6 +1913,7 @@ trigger_variables:
       close_offset: !input may_close_offset
     - mode: !input jun_mode
       open_position: !input jun_open_position
+      close_percentage: !input jun_close_percentage
       open_time: !input jun_open_time
       close_time: !input jun_close_time
       open_elevation: !input jun_open_elevation
@@ -1748,6 +1922,7 @@ trigger_variables:
       close_offset: !input jun_close_offset
     - mode: !input jul_mode
       open_position: !input jul_open_position
+      close_percentage: !input jul_close_percentage
       open_time: !input jul_open_time
       close_time: !input jul_close_time
       open_elevation: !input jul_open_elevation
@@ -1756,6 +1931,7 @@ trigger_variables:
       close_offset: !input jul_close_offset
     - mode: !input aug_mode
       open_position: !input aug_open_position
+      close_percentage: !input aug_close_percentage
       open_time: !input aug_open_time
       close_time: !input aug_close_time
       open_elevation: !input aug_open_elevation
@@ -1764,6 +1940,7 @@ trigger_variables:
       close_offset: !input aug_close_offset
     - mode: !input sep_mode
       open_position: !input sep_open_position
+      close_percentage: !input sep_close_percentage
       open_time: !input sep_open_time
       close_time: !input sep_close_time
       open_elevation: !input sep_open_elevation
@@ -1772,6 +1949,7 @@ trigger_variables:
       close_offset: !input sep_close_offset
     - mode: !input oct_mode
       open_position: !input oct_open_position
+      close_percentage: !input oct_close_percentage
       open_time: !input oct_open_time
       close_time: !input oct_close_time
       open_elevation: !input oct_open_elevation
@@ -1780,6 +1958,7 @@ trigger_variables:
       close_offset: !input oct_close_offset
     - mode: !input nov_mode
       open_position: !input nov_open_position
+      close_percentage: !input nov_close_percentage
       open_time: !input nov_open_time
       close_time: !input nov_close_time
       open_elevation: !input nov_open_elevation
@@ -1788,6 +1967,7 @@ trigger_variables:
       close_offset: !input nov_close_offset
     - mode: !input dec_mode
       open_position: !input dec_open_position
+      close_percentage: !input dec_close_percentage
       open_time: !input dec_open_time
       close_time: !input dec_close_time
       open_elevation: !input dec_open_elevation
@@ -1864,10 +2044,13 @@ variables:
   temp_threshold: !input temp_threshold
   temp_unavailable_close: !input temp_unavailable_close
   midnight_close: !input midnight_close
-  open_position: >
+  month_index: >
     {% set ns = namespace(i=now().month - 1) %}
     {% for _ in range(12) if months[ns.i].mode is string and months[ns.i].mode.startswith('m') %}{% set ns.i = months[ns.i].mode[1:] | int(1) - 1 %}{% endfor %}
-    {{ months[ns.i].open_position | int(100) }}
+    {{ ns.i }}
+  open_position: "{{ months[month_index].open_position | int(100) }}"
+  # Home Assistant positions go from 0 (closed) to 100 (open).
+  close_position: "{{ 100 - months[month_index].close_percentage | int(100) }}"
   outdoor_temp: >
     {% if not temp_sensor %}none
     {% elif temp_sensor.startswith('weather.') %}{{ state_attr(temp_sensor, 'temperature') }}
@@ -1887,7 +2070,7 @@ actions:
           - condition: trigger
             id: open
         sequence:
-          # open_cover also works on covers without position support.
+          # open_cover and close_cover also work on covers without position support.
           - if:
               - condition: template
                 value_template: "{{ open_position >= 100 }}"
@@ -1907,8 +2090,17 @@ actions:
               - condition: template
                 value_template: "{{ close_allowed }}"
             then:
-              - action: cover.close_cover
-                target: !input covers
+              - if:
+                  - condition: template
+                    value_template: "{{ close_position <= 0 }}"
+                then:
+                  - action: cover.close_cover
+                    target: !input covers
+                else:
+                  - action: cover.set_cover_position
+                    target: !input covers
+                    data:
+                      position: "{{ close_position }}"
             else:
               # Close blocked by temperature: postpone until 00:00.
               - condition: template
@@ -1918,5 +2110,14 @@ actions:
                     at: "00:00:00"
               - condition: template
                 value_template: "{{ not enable_entity or is_state(enable_entity, 'on') }}"
-              - action: cover.close_cover
-                target: !input covers
+              - if:
+                  - condition: template
+                    value_template: "{{ close_position <= 0 }}"
+                then:
+                  - action: cover.close_cover
+                    target: !input covers
+                else:
+                  - action: cover.set_cover_position
+                    target: !input covers
+                    data:
+                      position: "{{ close_position }}"
